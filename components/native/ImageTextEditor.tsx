@@ -181,6 +181,25 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const resultUrlRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  // Zoom and pan of the stage view. Both start at the same values on the
+  // server and the client, so the first render never disagrees (React #418).
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const zoomRef = useRef(1);
+  const panRef = useRef({ x: 0, y: 0 });
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const panningRef = useRef<{ startX: number; startY: number; baseX: number; baseY: number } | null>(null);
+  const ZOOM_MIN = 0.5;
+  const ZOOM_MAX = 6;
+  const clampZoom = (value: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value));
+  const applyView = useCallback((nextZoom: number, nextPan: { x: number; y: number }) => {
+    zoomRef.current = nextZoom;
+    panRef.current = nextPan;
+    setZoom(nextZoom);
+    setPan(nextPan);
+  }, []);
+  const resetView = useCallback(() => applyView(1, { x: 0, y: 0 }), [applyView]);
+
   const box = useMemo(() => parseSelection(selection), [selection]);
   const hasImage = fileName !== null && sourceRef.current !== null;
 
@@ -235,6 +254,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
         setFileName(name);
         setIsSample(sample);
         setState("idle");
+        resetView();
         requestAnimationFrame(() => repaint([]));
       } catch {
         setFileName(null);
@@ -242,7 +262,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
         setErrorText(t.errDecode);
       }
     },
-    [clearResultUrl, limit, repaint, t],
+    [clearResultUrl, limit, repaint, resetView, t],
   );
 
   const onFile = useCallback(
@@ -267,6 +287,30 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   }, [loadBlob]);
 
   useEffect(() => clearResultUrl, [clearResultUrl]);
+
+  // Wheel over the stage zooms the picture (plain wheel or ctrl/cmd-wheel),
+  // anchored at the pointer. React's onWheel is passive, so this needs a
+  // native non-passive listener to keep the page from scrolling instead.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !hasImage) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const current = zoomRef.current;
+      const next = clampZoom(current * (event.deltaY < 0 ? 1.15 : 1 / 1.15));
+      if (next === current) return;
+      const rect = stage.getBoundingClientRect();
+      const pointerX = event.clientX - rect.left;
+      const pointerY = event.clientY - rect.top;
+      const base = panRef.current;
+      applyView(next, {
+        x: pointerX - ((pointerX - base.x) / current) * next,
+        y: pointerY - ((pointerY - base.y) / current) * next,
+      });
+    };
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", onWheel);
+  }, [applyView, hasImage]);
 
   const openExample = useCallback(() => {
     const canvas = drawExampleImage();
@@ -305,6 +349,14 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
       setPickMode(false);
       return;
     }
+    // Zoomed in, a plain drag pans the picture; Shift+drag still draws a box.
+    // A near-stationary press stays a click: the word-picker keeps working.
+    if (zoom > 1 && !event.shiftKey) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      panningRef.current = { startX: event.clientX, startY: event.clientY, baseX: pan.x, baseY: pan.y };
+      downPointRef.current = point;
+      return;
+    }
     event.currentTarget.setPointerCapture(event.pointerId);
     drawingRef.current = true;
     downPointRef.current = point;
@@ -313,6 +365,11 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (panningRef.current) {
+      const start = panningRef.current;
+      applyView(zoom, { x: start.baseX + (event.clientX - start.startX), y: start.baseY + (event.clientY - start.startY) });
+      return;
+    }
     if (!drawingRef.current) return;
     const start = parseSelection(selection);
     const point = canvasPoint(event.clientX, event.clientY);
@@ -328,11 +385,18 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const wasDrawing = drawingRef.current;
+    if (panningRef.current) {
+      const start = panningRef.current;
+      panningRef.current = null;
+      // A press that barely moved was a click, not a pan: keep selecting
+      // words under the pointer even while zoomed in.
+      const movedPx = Math.abs(event.clientX - start.startX) + Math.abs(event.clientY - start.startY);
+      if (movedPx > 4) return;
+    }
     const down = downPointRef.current;
     drawingRef.current = false;
     downPointRef.current = null;
-    if (!wasDrawing || !down) return;
+    if (!down) return;
     const point = canvasPoint(event.clientX, event.clientY);
     if (!point) return;
     // A near-stationary pointer is a click: find the words already on the
@@ -467,11 +531,11 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
     }
   }, [clearResultUrl, fileName, ops, repaint]);
 
-  const resetAll = useCallback(() => {
+  // "Start over" resets only the picture that is open: its edits, its fields
+  // and its result — the source image itself stays loaded, ready to redo.
+  const restartImage = useCallback(() => {
+    if (!sourceRef.current) return;
     clearResultUrl();
-    sourceRef.current = null;
-    setFileName(null);
-    setIsSample(false);
     setOps([]);
     setNotes([]);
     setResult(null);
@@ -482,7 +546,18 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
     setStatusText(null);
     setErrorText(null);
     setState("idle");
-  }, [clearResultUrl]);
+    repaint([]);
+    resetView();
+  }, [clearResultUrl, repaint, resetView]);
+
+  const zoomIn = useCallback(() => {
+    const next = clampZoom(zoomRef.current * 1.25);
+    if (next !== zoomRef.current) applyView(next, panRef.current);
+  }, [applyView]);
+  const zoomOut = useCallback(() => {
+    const next = clampZoom(zoomRef.current / 1.25);
+    if (next !== zoomRef.current) applyView(next, panRef.current);
+  }, [applyView]);
 
   const lastNote = notes.length ? notes[notes.length - 1] : null;
   const lastOp = ops.length ? ops[ops.length - 1] : null;
@@ -526,8 +601,43 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
           {/* — the stage: the picture, the live selection box — */}
           <div className="ed-stage-col">
             {hasImage ? (
+              <>
+                <div className="ed-toolbar" role="toolbar" aria-label={t.toolbarLabel}>
+                  <button type="button" className="ss-secondary ed-tool-btn" onClick={undoFix} disabled={!ops.length}>
+                    <svg className="ed-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2.5 6.5h7a4 4 0 0 1 0 8H6" />
+                      <path d="M5.5 3.5 2.5 6.5l3 3" />
+                    </svg>
+                    {t.undoButton}
+                  </button>
+                  <button type="button" className="ss-secondary ed-tool-btn" onClick={restartImage}>
+                    <svg className="ed-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M13 8a5 5 0 1 1-1.46-3.54" />
+                      <path d="M13 2v3h-3" />
+                    </svg>
+                    {t.resetButton}
+                  </button>
+                  <span className="ed-toolbar-sep" aria-hidden="true" />
+                  <button type="button" className="ss-secondary ed-tool-btn" onClick={zoomOut} disabled={zoom <= ZOOM_MIN} aria-label={t.zoomOut}>
+                    <svg className="ed-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                      <path d="M3 8h10" />
+                    </svg>
+                  </button>
+                  <span className="ed-zoom-indicator">{Math.round(zoom * 100)}%</span>
+                  <button type="button" className="ss-secondary ed-tool-btn" onClick={zoomIn} disabled={zoom >= ZOOM_MAX} aria-label={t.zoomIn}>
+                    <svg className="ed-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                      <path d="M8 3v10M3 8h10" />
+                    </svg>
+                  </button>
+                  <button type="button" className="ss-secondary ed-tool-btn" onClick={resetView} disabled={zoom === 1 && pan.x === 0 && pan.y === 0}>
+                    {t.zoomFit}
+                  </button>
+                </div>
+                {zoom > 1 ? <p className="ss-note ed-zoom-note">{t.panHint}</p> : null}
               <div
+                ref={stageRef}
                 className={`ss-editor-stage ${pickMode ? "ed-picking" : ""}`}
+                data-zoomed={zoom > 1 ? "true" : undefined}
                 tabIndex={0}
                 role="application"
                 aria-label={t.canvasLabel}
@@ -537,6 +647,10 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                 onPointerUp={onPointerUp}
                 onKeyDown={onKeyDown}
               >
+                <div
+                  className="ed-stage-inner"
+                  style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+                >
                 <canvas ref={displayRef} aria-hidden="true" />
                 {boxForOverlay ? (
                   <>
@@ -554,7 +668,9 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                     <span className="ss-handle" style={{ left: `calc(${overlayLeft + overlayWidth}% - 5px)`, top: `calc(${overlayTop + overlayHeight}% - 5px)` }} aria-hidden="true" />
                   </>
                 ) : null}
+                </div>
               </div>
+              </>
             ) : (
               <label
                 htmlFor="ed-file"
@@ -702,14 +818,6 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                 <a className="ss-cta" href={result.url} download={result.name}>
                   {t.downloadButton}
                 </a>
-                <div className="ed-row">
-                  <button type="button" className="ss-secondary ed-small" onClick={undoFix} disabled={!ops.length}>
-                    {t.undoButton}
-                  </button>
-                  <button type="button" className="ss-secondary ed-small" onClick={resetAll}>
-                    {t.resetButton}
-                  </button>
-                </div>
                 {lastNote && lastOp ? (
                   <p className="ss-note">
                     {erased
