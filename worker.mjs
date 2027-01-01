@@ -21,6 +21,26 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { handleSiteApi } from "./backend/site-api.mjs";
+
+// Every path the site's API module answers (backend/site-api.mjs implements
+// them): the contract's two routes, the platform-standard /api/_site/*
+// ingestion, and the pay surface's honest dormant state while the site is
+// free-first. Anything else falls through to the static layer, so an unknown
+// /api/ path serves the site's 404 page like any other unknown address.
+const SITE_API_PATHS = new Set([
+  "/api/_site/contact",
+  "/api/_site/events",
+  "/api/inpaint",
+  "/api/usage",
+  "/api/pay/plan",
+  "/api/pay/status",
+  "/api/pay/checkout",
+  "/api/pay/return",
+  "/api/pay/portal",
+  "/api/pay/webhook",
+]);
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -199,10 +219,19 @@ async function retainedStyle(request, response, env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      // A preview redirect is still a preview page: tell robots to go away.
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // The site's own API (the contract's routes, /api/_site/* ingestion and
+    // the pay surface's dormant state) answers before the asset layer; the
+    // header pipeline below covers it like any other response.
+    const { pathname } = new URL(request.url);
+    const response = (SITE_API_PATHS.has(pathname) ? await handleSiteApi(request, env, ctx) : null) ?? (await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx));
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -215,6 +244,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

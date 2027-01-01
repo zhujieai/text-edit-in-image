@@ -2,6 +2,7 @@
 import type { CapabilityContract, CapabilityRunner } from "./capability-runtime";
 import { run as fileTransform } from "./capability-ops/file-transform";
 import { run as textTransform } from "./capability-ops/text-transform";
+import { runCapability as imageTextEditRun } from "./capability-ops/image-text-edit";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
@@ -153,7 +154,7 @@ export const capabilityContracts: CapabilityContract[] = [
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "image-text-editor": fileTransform,
+  "image-text-editor": imageTextEditRun,
   "contact-message": textTransform,
 };
 
