@@ -166,6 +166,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const [fontSize, setFontSize] = useState("");
   const [textColor, setTextColor] = useState("");
   const [pickMode, setPickMode] = useState(false);
+  const [panMode, setPanMode] = useState(false);
   const [state, setState] = useState<RunState>("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
   const [statusText, setStatusText] = useState<string | null>(null);
@@ -349,9 +350,10 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
       setPickMode(false);
       return;
     }
-    // Zoomed in, a plain drag pans the picture; Shift+drag still draws a box.
-    // A near-stationary press stays a click: the word-picker keeps working.
-    if (zoom > 1 && !event.shiftKey) {
+    // In Move mode (or with the middle button held) a drag pans the picture;
+    // otherwise a drag draws a box, zoomed in or not. A near-stationary
+    // press stays a click: the word-picker keeps working.
+    if (panMode || event.button === 1) {
       event.currentTarget.setPointerCapture(event.pointerId);
       panningRef.current = { startX: event.clientX, startY: event.clientY, baseX: pan.x, baseY: pan.y };
       downPointRef.current = point;
@@ -632,12 +634,26 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                   <button type="button" className="ss-secondary ed-tool-btn" onClick={resetView} disabled={zoom === 1 && pan.x === 0 && pan.y === 0}>
                     {t.zoomFit}
                   </button>
+                  <span className="ed-toolbar-sep" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="ss-secondary ed-tool-btn"
+                    aria-pressed={panMode}
+                    onClick={() => setPanMode((value) => !value)}
+                  >
+                    <svg className="ed-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M8 1.5v13M1.5 8h13" />
+                      <path d="M5.5 4.5 8 1.5l2.5 3M5.5 11.5 8 14.5l2.5-3M4.5 5.5 1.5 8l3 2.5M11.5 5.5 14.5 8l-3 2.5" />
+                    </svg>
+                    {t.panTool}
+                  </button>
                 </div>
-                {zoom > 1 ? <p className="ss-note ed-zoom-note">{t.panHint}</p> : null}
+                {zoom > 1 || panMode ? <p className="ss-note ed-zoom-note">{panMode ? t.panModeHint : t.panHint}</p> : null}
               <div
                 ref={stageRef}
                 className={`ss-editor-stage ${pickMode ? "ed-picking" : ""}`}
                 data-zoomed={zoom > 1 ? "true" : undefined}
+                data-panning={panMode ? "true" : undefined}
                 tabIndex={0}
                 role="application"
                 aria-label={t.canvasLabel}
