@@ -20,9 +20,11 @@
 //     open, never covers the tool's own primary action (keepClear) and never blocks free use. Wider screens show the
 //     card in place.
 //
-// One offer per moment: a page-level registry lets one card hold each moment; a second card for the same moment renders
-// nothing (variants of one split test share the moment, since lib/experiments.ts shows only the assigned one). Wrap the
-// tool in <PaywallMoments> when a card renders on the server; in the browser the page's own registry is used.
+// One offer per moment: a registry lets one card hold each moment; a second card for the same moment renders
+// nothing (variants of one split test share the moment, since lib/experiments.ts shows only the assigned one).
+// Wrap the tool in <PaywallMoments> so cards on the page share one registry; without it each card keeps its
+// own, the same way on the server and on the client's first render (a module singleton would let the two
+// first renders disagree about who holds a moment — React error #418).
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
@@ -138,9 +140,8 @@ export function createPaywallRegistry(options: { pendingMs?: number | null } = {
 }
 
 const RegistryContext = createContext<PaywallRegistry | null>(null);
-let pageRegistry: PaywallRegistry | null = null;
 
-/** The registry for a tree: one per render (server-safe); without it the browser page's own. */
+/** The registry for a tree: one per render (server-safe); without it each card keeps its own. */
 export function PaywallMoments({ children }: { children: ReactNode }) {
   const [registry] = useState(() => createPaywallRegistry({ pendingMs: typeof window === "undefined" ? null : 1000 }));
   return <RegistryContext.Provider value={registry}>{children}</RegistryContext.Provider>;
@@ -148,7 +149,15 @@ export function PaywallMoments({ children }: { children: ReactNode }) {
 
 function useMomentSlot(moment: PaywallMoment, experiment: PaywallExperiment | undefined, eligible: boolean): boolean {
   const provided = useContext(RegistryContext);
-  const registry = provided ?? (typeof window === "undefined" ? null : (pageRegistry ??= createPaywallRegistry()));
+  // Hydration safety: each side creates its own registry inside the first render and claims the same
+  // way (useId is stable across hydration), so the server HTML and the client's first render agree
+  // about who holds a moment (React error #418). pendingMs differs — the server mounts nothing, so it
+  // needs no release timer — but it only times out claims that never confirm; it cannot change what
+  // claim returns, so it cannot change first-render markup. A per-instance registry (not a module
+  // singleton) keeps two server renders from leaking claims into each other and two client pages from
+  // blocking each other.
+  const [fallback] = useState(() => createPaywallRegistry({ pendingMs: typeof window === "undefined" ? null : 1000 }));
+  const registry = provided ?? fallback;
   const id = useId();
   const group = experiment?.id ?? null;
   const [, rerender] = useReducer((count: number) => count + 1, 0);
