@@ -30,7 +30,7 @@ const primary = {
 
   // — the editor: the canvas and the box —
   canvasLabel: "Your picture, with the selection box drawn on it",
-  canvasHint: "Click the words in the image you want to change, or drag a box around them. Arrow keys nudge the box; hold Shift to stretch it.",
+  canvasHint: "Click the words in the image you want to change, or drag a box around them — even while zoomed in. Arrow keys nudge the box; hold Shift to stretch it; the Move button drags the picture around.",
   boxReady: "Box set: {x}, {y}, {w} × {h} px",
   selectionFound: "Words found under the click — type the new text below and apply the fix.",
   selectionMiss: "No words found under the click — drag a box around them instead.",
@@ -59,7 +59,9 @@ const primary = {
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
   zoomFit: "Fit",
-  panHint: "Zoomed in — drag to pan; hold Shift and drag to draw a new box.",
+  panTool: "Move",
+  panHint: "Zoomed in — drag still draws a new box; switch to Move (or press the middle mouse button) to drag the picture around.",
+  panModeHint: "Move mode — drag pans the picture; switch Move off to draw a new box.",
   resultEmpty: "Your edited picture appears here.",
   resultReady: "Edited copy, original size, watermark-free.",
   exported: "Saved as {name}",

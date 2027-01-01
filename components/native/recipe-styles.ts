@@ -85,13 +85,15 @@ input[type="number"]{font-variant-numeric:tabular-nums;}
 .ed-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:10px;}
 .ed-tool-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:.92rem;}
 .ed-tool-btn:disabled{opacity:.45;cursor:not-allowed;}
+.ed-tool-btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent);}
 .ed-icon{inline-size:16px;block-size:16px;flex:none;}
 .ed-toolbar-sep{inline-size:1px;align-self:stretch;background:var(--line);}
 .ed-zoom-indicator{min-inline-size:44px;text-align:center;font-variant-numeric:tabular-nums;font-size:.92rem;color:var(--text-muted);}
 .ed-zoom-note{margin:0 0 8px;}
 .ed-stage-inner{position:relative;width:fit-content;max-width:100%;transform-origin:0 0;}
-.ss-editor-stage[data-zoomed]{cursor:grab;}
-.ss-editor-stage[data-zoomed]:active{cursor:grabbing;}
+.ss-editor-stage[data-zoomed]{cursor:crosshair;}
+.ss-editor-stage[data-panning],.ss-editor-stage[data-zoomed][data-panning]{cursor:grab;}
+.ss-editor-stage[data-panning]:active{cursor:grabbing;}
 
 /* — tool states and notes — */
 .ss-note{font-size:.85rem;color:var(--text-muted);}
