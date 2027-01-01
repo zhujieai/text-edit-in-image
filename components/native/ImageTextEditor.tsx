@@ -18,6 +18,7 @@ import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
   ACCEPTED_TYPES,
   MAX_INPUT_BYTES,
+  detectTextBox,
   parseSelection,
   renderEdits,
   type Box,
@@ -175,6 +176,8 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const sourceRef = useRef<HTMLCanvasElement | null>(null);
   const displayRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
+  const downPointRef = useRef<{ x: number; y: number } | null>(null);
+  const priorSelectionRef = useRef("");
   const resultUrlRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -304,6 +307,8 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
     }
     event.currentTarget.setPointerCapture(event.pointerId);
     drawingRef.current = true;
+    downPointRef.current = point;
+    priorSelectionRef.current = selection;
     setSelection(formatBox({ x: point.x, y: point.y, w: 4, h: 4 }));
   };
 
@@ -322,8 +327,27 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
     );
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const wasDrawing = drawingRef.current;
+    const down = downPointRef.current;
     drawingRef.current = false;
+    downPointRef.current = null;
+    if (!wasDrawing || !down) return;
+    const point = canvasPoint(event.clientX, event.clientY);
+    if (!point) return;
+    // A near-stationary pointer is a click: find the words already on the
+    // picture under it instead of keeping the 4 px placeholder box.
+    const moved = Math.abs(point.x - down.x) + Math.abs(point.y - down.y);
+    if (moved > 4) return;
+    const canvas = displayRef.current;
+    const found = canvas ? detectTextBox(canvas, point.x, point.y) : null;
+    if (found) {
+      setSelection(formatBox(found));
+      setStatusText(t.selectionFound);
+    } else {
+      setSelection(priorSelectionRef.current);
+      setStatusText(t.selectionMiss);
+    }
   };
 
   // — keyboard nudging: arrows move the box, Shift+arrows stretch it —
@@ -563,6 +587,9 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                 })}
               </p>
             ) : null}
+            {statusText ? (
+              <p className="ss-note num mt-1" aria-live="polite">{statusText}</p>
+            ) : null}
           </div>
 
           {/* — the controls — */}
@@ -602,9 +629,9 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
             </Field>
 
             <Field label={labels.replacement} htmlFor="ed-replacement">
-              <input
+              <textarea
                 id="ed-replacement"
-                type="text"
+                rows={2}
                 value={replacement}
                 placeholder={t.replacementPlaceholder}
                 onChange={(event) => setReplacement(event.target.value)}
@@ -696,7 +723,6 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                         })}
                   </p>
                 ) : null}
-                <p className="ss-note num" aria-live="polite">{statusText}</p>
               </div>
             </div>
           ) : (
