@@ -19,6 +19,10 @@
           "body": "Say what you were trying to do. Questions about plans, billing or an order are answered from your purchase details."
         },
         {
+          "title": "A question about the site",
+          "body": "[The About page](/about/) explains what Text Edit in Image is, who the free in-browser edit is for, and how your files are treated."
+        },
+        {
           "title": "Privacy or deletion",
           "body": "Ask for your account to be deleted or your data removed, and include the email on the account. See [the privacy policy](/privacy/) for what is kept."
         }

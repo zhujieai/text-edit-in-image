@@ -6,558 +6,331 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Text Edit In Image – Free Online Image Text Editor",
-    "description": "Change or replace text in any image in your browser. Free, no watermark, no sign-up: match the original font and colours, then export PNG or JPG.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "613319da8868d7174fc9e7dd95b1cdca8be2a20c42421bbb49ea1c2a0be0a565",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d9e9e728c3e3f27303f69495495763c56de0e8229f5a0092d2efd50289084671",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Free Tool and Paid Plans | Text Edit in Image",
-    "description": "Text Edit in Image pricing: the browser edit is free, cloud AI background inpaint starts at $6 for 20 images or $7 a month. Compare Pro, Studio and the one-time pack.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "165cb1f2ef01545eb79d5cb9bc38a18e744dcc98ebb340c75435d354911656b9",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:fad27a7de93a5164142200c3570769b055d077d3d52f8a43c5168c800b410ad3",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Text Edit in Image",
-    "description": "Write to Text Edit in Image about a wrong result, a missing feature, a billing question or a privacy request. Use the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "79427cff5f193b3241c039eff357e241646f6ff837177c8baf156798255f4721",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:24ed3d0a985786237150ddf9605b29cae4b6a3fd819d25955f9012eec5fa3a48",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Text Edit in Image",
-    "description": "What Text Edit in Image stores, who processes it and for how long: image edits, account email, payment details, and the cookies sign-in and checkout need.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d5c3fe96863b1543723f1ef8bf681b4428e7ab4c0ee499bc36dea1c835ab512b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:908c2107b5ac5bc9abc7a0f466c15148d19a1745e1ca93fbcc110af3d1cc00d4",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Text Edit in Image",
-    "description": "The terms for using Text Edit in Image: acceptable use, the warranty boundary, liability, account termination, and the site's independence from the brands it names.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4e85899b7b27331fa0d87156e152cc07c6e356609350258b8cb1acace6692869",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c993c7ae75b68e0c9114beccbd3ec6aa5b7bf217dc7538e41c96ab240aa31dbd",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies – Text Edit in Image",
-    "description": "Text Edit in Image sets no advertising or tracking cookies. Only the cookies sign-in and checkout need are used, and you can clear them in your browser.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies – Text Edit in Image",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5e61198e91128001850609219c4ea67888397d5eba5dd8d724f15ba6afc86b2e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e15f7423ec761c4f39449c1616aa8512a438c3d2e6ff360a95c2b2e45c96cbb1",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Text Edit in Image",
-    "description": "When a Text Edit in Image plan or pack is refundable, how to ask, and when the money arrives: unused subscription time within 14 days, unopened packs anytime.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – Text Edit in Image",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6bbaf2a53a9993d87b71ed1a0a22e5dc60a2a25eb69bb69ed14188676fecab70",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:962441df727201d5e3cba5703d4b3b949d1a8e7bba330a2e757b8ce54871c442",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Text Edit In Image – Free Online Image Text Editor",
+      "description": "Change or replace text in any image in your browser. Free, no watermark, no sign-up: match the original font and colours, then export PNG or JPG.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "613319da8868d7174fc9e7dd95b1cdca8be2a20c42421bbb49ea1c2a0be0a565",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d9e9e728c3e3f27303f69495495763c56de0e8229f5a0092d2efd50289084671",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Tool and Paid Plans | Text Edit in Image",
+      "description": "Text Edit in Image pricing: the browser edit is free, cloud AI background inpaint starts at $6 for 20 images or $7 a month. Compare Pro, Studio and the one-time pack.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "165cb1f2ef01545eb79d5cb9bc38a18e744dcc98ebb340c75435d354911656b9",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:fad27a7de93a5164142200c3570769b055d077d3d52f8a43c5168c800b410ad3",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Text Edit in Image",
+      "description": "Write to Text Edit in Image about a wrong result, a missing feature, a billing question or a privacy request. Use the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "79427cff5f193b3241c039eff357e241646f6ff837177c8baf156798255f4721",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:24ed3d0a985786237150ddf9605b29cae4b6a3fd819d25955f9012eec5fa3a48",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Text Edit in Image",
+      "description": "What Text Edit in Image is, who it is for and how the free in-browser text replacement works: your file stays on your device and no account is needed.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Text Edit in Image",
+      "description": "What Text Edit in Image stores, who processes it and for how long: image edits, account email, payment details, and the cookies sign-in and checkout need.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d5c3fe96863b1543723f1ef8bf681b4428e7ab4c0ee499bc36dea1c835ab512b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:908c2107b5ac5bc9abc7a0f466c15148d19a1745e1ca93fbcc110af3d1cc00d4",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Text Edit in Image",
+      "description": "The terms for using Text Edit in Image: acceptable use, the warranty boundary, liability, account termination, and the site's independence from the brands it names.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4e85899b7b27331fa0d87156e152cc07c6e356609350258b8cb1acace6692869",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c993c7ae75b68e0c9114beccbd3ec6aa5b7bf217dc7538e41c96ab240aa31dbd",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies – Text Edit in Image",
+      "description": "Text Edit in Image sets no advertising or tracking cookies. Only the cookies sign-in and checkout need are used, and you can clear them in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies – Text Edit in Image",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5e61198e91128001850609219c4ea67888397d5eba5dd8d724f15ba6afc86b2e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e15f7423ec761c4f39449c1616aa8512a438c3d2e6ff360a95c2b2e45c96cbb1",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Text Edit in Image",
+      "description": "When a Text Edit in Image plan or pack is refundable, how to ask, and when the money arrives: unused subscription time within 14 days, unopened packs anytime.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Text Edit in Image",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6bbaf2a53a9993d87b71ed1a0a22e5dc60a2a25eb69bb69ed14188676fecab70",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:962441df727201d5e3cba5703d4b3b949d1a8e7bba330a2e757b8ce54871c442",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eef1f5",
-  "surface": "#ffffff",
-  "text": "#1b2430",
-  "accent": "#0d7a5f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A workbench: one bounded tool frame early on each task page,",
-  "navigationModel": "Header with brand left, three grouped links (Home, Pricing,",
-  "heroComposition": "One compact H1 line reading as the tool's title, then the to",
-  "radiusFamily": "Tool panel 10px, controls 6px; marquee frames carry dashed c",
-  "buttonGeometry": "Flat solid rectangles, 6px radius; the primary is the only a",
-  "surfaceTreatment": "Panels are white surfaces one tone step above the cool workb",
-  "backgroundTexture": "None. The only texture is the live selection marquee, which",
-  "dataDisplay": "Numbers and prices tabular where they compare; the compariso",
-  "iconLanguage": "1.5px rounded-stroke line icons in deep ink, only for upload",
-  "sectionSequence": [
-    "tool",
-    "answer",
-    "how-it-works",
-    "worked-examples",
-    "limitations",
-    "faq",
-    "closing-action"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "The selection marquee's dashed frame marches (animated dash",
-    "The result image and its before/after handle enter on transf",
-    "The export control shows a single progress line for the whol"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 88,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#eef1f5",
     "surface": "#ffffff",
     "text": "#1b2430",
     "accent": "#0d7a5f",
-    "secondary": "#43505e",
-    "gradient": {
-      "angle": 180,
-      "from": "#d3e3e3",
-      "to": "#abcdc8"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A workbench: one bounded tool frame early on each task page,",
+    "navigationModel": "Header with brand left, three grouped links (Home, Pricing,",
+    "heroComposition": "One compact H1 line reading as the tool's title, then the to",
+    "radiusFamily": "Tool panel 10px, controls 6px; marquee frames carry dashed c",
+    "buttonGeometry": "Flat solid rectangles, 6px radius; the primary is the only a",
+    "surfaceTreatment": "Panels are white surfaces one tone step above the cool workb",
+    "backgroundTexture": "None. The only texture is the live selection marquee, which",
+    "dataDisplay": "Numbers and prices tabular where they compare; the compariso",
+    "iconLanguage": "1.5px rounded-stroke line icons in deep ink, only for upload",
+    "sectionSequence": [
+      "tool",
+      "answer",
+      "how-it-works",
+      "worked-examples",
+      "limitations",
+      "faq",
+      "closing-action"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The selection marquee's dashed frame marches (animated dash",
+      "The result image and its before/after handle enter on transf",
+      "The export control shows a single progress line for the whol"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 88,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#eef1f5",
+      "surface": "#ffffff",
+      "text": "#1b2430",
+      "accent": "#0d7a5f",
+      "secondary": "#43505e",
+      "gradient": {
+        "angle": 180,
+        "from": "#d3e3e3",
+        "to": "#abcdc8"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Bricolage Grotesque', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Bricolage Grotesque', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact grotesque line, the tool's title, nothing above",
-    "tool": "one white workbench card with a marquee-dashed frame; canvas"
-  },
-  "aestheticDirection": "marching ants workbench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "one compact grotesque line, the tool's title, nothing above",
+      "tool": "one white workbench card with a marquee-dashed frame; canvas"
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Words in a photo are still just pixels.",
-    "lede": "Upload a picture, select the words to change, and download a clean PNG — free, no sign-up, no watermark."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "marching ants workbench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact line that reads as the tool's title, nothing els",
-        "source": "tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one large workbench card: drop/paste canvas left, text + fon",
-        "capability": "image-text-editor",
-        "motion": "selection state animates the dashed frame; export button sho"
-      },
-      {
-        "type": "prose",
-        "variant": "short answer set directly under the tool on the content colu",
-        "source": "answer"
-      },
-      {
-        "type": "steps",
-        "variant": "plain numbered steps at text size, no ornament numbers",
-        "source": "how-it-works"
-      },
-      {
-        "type": "cards",
-        "variant": "five scenario cards, each ending in its own troubleshooting",
-        "source": "worked-examples"
-      },
-      {
-        "type": "prose",
-        "variant": "two-column limits list: what patches perfectly against what",
-        "source": "limitations"
-      },
-      {
-        "type": "faq",
-        "variant": "collapsed questions opening in place",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "closing band whose one action says the tool's own verb and l",
-        "source": "faq",
-        "label": "Fix your image now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one short headline plus the monthly/annual billing toggle wi",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three columns side by side: Free quieter with an outline act",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table grouped under small headings, recommended c",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed billing, cancelling and refund questions with a di",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Words in a photo are still just pixels.",
+      "lede": "Upload a picture, select the words to change, and download a clean PNG — free, no sign-up, no watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "page title with the form placed where the eye lands",
-          "source": "what-to-write",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "what to include, grouped by reason",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "variant": "plain statement of what the site cannot do, ending with a na",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "document title line",
-          "source": "data",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "data"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "document title line",
-          "source": "acceptable-use",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "warranty"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "termination"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "document title line",
-          "source": "categories",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "categories"
-        },
-        {
-          "type": "prose",
-          "source": "consent"
-        },
-        {
-          "type": "prose",
-          "source": "withdrawal"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "document title line",
-          "source": "eligibility",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "eligibility"
-        },
-        {
-          "type": "prose",
-          "source": "process"
-        },
-        {
-          "type": "prose",
-          "source": "timing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -612,313 +385,594 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "image-text-editor",
-    "title": "Image text editor",
-    "summary": "Runs entirely in the visitor's browser: load a JPG/PNG/WebP, cover the selected words with a background-matched patch, draw the new text with a matched font, export PNG at the original size with no watermark and no upload.",
-    "operation": "file-transform",
-    "params": {
-      "targetMimeType": "image/png",
-      "targetExtension": "png",
-      "maxInputBytes": 26214400
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free edit never uploads the file; it is processed in the visitor's own browser tab.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Your image",
-        "required": true,
-        "accept": [
-          "image/jpeg",
-          "image/png",
-          "image/webp"
-        ]
-      },
-      {
-        "id": "selection",
-        "kind": "text",
-        "label": "Words to replace (drawn as a box on the canvas)",
-        "required": true
-      },
-      {
-        "id": "replacement",
-        "kind": "text",
-        "label": "New text",
-        "required": true
-      },
-      {
-        "id": "fontsize",
-        "kind": "number",
-        "label": "Font size"
-      },
-      {
-        "id": "textcolor",
-        "kind": "text",
-        "label": "Text colour (picker from the image)"
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "file",
-        "label": "Edited PNG, original size, no watermark",
-        "downloadName": "{name}-edited.png",
-        "mimeType": "image/png"
-      }
-    ],
-    "states": {
-      "idle": "Drop zone with one Choose file control and a paste hint; result area shows nothi",
-      "working": "Selection box drawn, stage line names the step, export button shows progress",
-      "success": "The edited image renders beside the download control",
-      "error": "A message names the problem (unsupported or corrupt file) beside the field",
-      "empty": "Result area stays empty until the visitor loads an image or example"
-    },
-    "validation": [
-      {
-        "id": "file-type",
-        "rule": "file must be JPEG, PNG or WebP",
-        "message": "Use a JPG, PNG or WebP image."
-      },
-      {
-        "id": "file-size",
-        "rule": "file must be 20 MB or smaller",
-        "message": "That file is too large for the browser editor."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20971520,
-      "notes": "Free path is client-executed only; cloud AI inpaint and HD/batch export are paid plan work, never simulated by this binding."
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "export"
-    ]
   },
-  {
-    "id": "contact-message",
-    "title": "Contact form",
-    "summary": "Sends the visitor's message to the site owner through the platform's hosted contact pipeline; a status line confirms it was sent.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim"
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one short headline plus the monthly/annual billing toggle wi",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three columns side by side: Free quieter with an outline act",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table grouped under small headings, recommended c",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed billing, cancelling and refund questions with a di",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "page title with the form placed where the eye lands",
+            "source": "what-to-write",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "what to include, grouped by reason",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "variant": "plain statement of what the site cannot do, ending with a na",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "document title line",
+            "source": "data",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "data"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "document title line",
+            "source": "acceptable-use",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "termination"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "document title line",
+            "source": "categories",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "categories"
+          },
+          {
+            "type": "prose",
+            "source": "consent"
+          },
+          {
+            "type": "prose",
+            "source": "withdrawal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "document title line",
+            "source": "eligibility",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "eligibility"
+          },
+          {
+            "type": "prose",
+            "source": "process"
+          },
+          {
+            "type": "prose",
+            "source": "timing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line that reads as the tool's title, nothing els",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large workbench card: drop/paste canvas left, text + fon",
+            "capability": "image-text-editor",
+            "motion": "selection state animates the dashed frame; export button sho"
+          },
+          {
+            "type": "prose",
+            "variant": "short answer set directly under the tool on the content colu",
+            "source": "answer"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbered steps at text size, no ornament numbers",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "variant": "five scenario cards, each ending in its own troubleshooting",
+            "source": "worked-examples"
+          },
+          {
+            "type": "prose",
+            "variant": "two-column limits list: what patches perfectly against what",
+            "source": "limitations"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions opening in place",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band whose one action says the tool's own verb and l",
+            "source": "faq",
+            "label": "Fix your image now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "image-text-editor",
+      "title": "Image text editor",
+      "summary": "Runs entirely in the visitor's browser: load a JPG/PNG/WebP, cover the selected words with a background-matched patch, draw the new text with a matched font, export PNG at the original size with no watermark and no upload.",
+      "operation": "file-transform",
+      "params": {
+        "targetMimeType": "image/png",
+        "targetExtension": "png",
+        "maxInputBytes": 26214400
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free edit never uploads the file; it is processed in the visitor's own browser tab.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Your image",
+          "required": true,
+          "accept": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        {
+          "id": "selection",
+          "kind": "text",
+          "label": "Words to replace (drawn as a box on the canvas)",
+          "required": true
+        },
+        {
+          "id": "replacement",
+          "kind": "text",
+          "label": "New text",
+          "required": true
+        },
+        {
+          "id": "fontsize",
+          "kind": "number",
+          "label": "Font size"
+        },
+        {
+          "id": "textcolor",
+          "kind": "text",
+          "label": "Text colour (picker from the image)"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "file",
+          "label": "Edited PNG, original size, no watermark",
+          "downloadName": "{name}-edited.png",
+          "mimeType": "image/png"
+        }
+      ],
+      "states": {
+        "idle": "Drop zone with one Choose file control and a paste hint; result area shows nothi",
+        "working": "Selection box drawn, stage line names the step, export button shows progress",
+        "success": "The edited image renders beside the download control",
+        "error": "A message names the problem (unsupported or corrupt file) beside the field",
+        "empty": "Result area stays empty until the visitor loads an image or example"
+      },
+      "validation": [
+        {
+          "id": "file-type",
+          "rule": "file must be JPEG, PNG or WebP",
+          "message": "Use a JPG, PNG or WebP image."
+        },
+        {
+          "id": "file-size",
+          "rule": "file must be 20 MB or smaller",
+          "message": "That file is too large for the browser editor."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20971520,
+        "notes": "Free path is client-executed only; cloud AI inpaint and HD/batch export are paid plan work, never simulated by this binding."
+      },
+      "telemetry": [
+        "task-start",
+        "task-complete",
+        "export"
       ]
     },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message and the reply address go to the site's owner only.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
+    {
+      "id": "contact-message",
+      "title": "Contact form",
+      "summary": "Sends the visitor's message to the site owner through the platform's hosted contact pipeline; a status line confirms it was sent.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ]
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and the reply address go to the site's owner only.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation that the message was sent"
+        }
+      ],
+      "states": {
+        "idle": "Empty form fields with visible edges",
+        "working": "Send button shows it is sending",
+        "success": "Status line confirms the message went out",
+        "error": "Status line names what is missing",
+        "empty": "Form shown ready to fill"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation that the message was sent"
-      }
-    ],
-    "states": {
-      "idle": "Empty form fields with visible edges",
-      "working": "Send button shows it is sending",
-      "success": "Status line confirms the message went out",
-      "error": "Status line names what is missing",
-      "empty": "Form shown ready to fill"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email must be a valid address",
-        "message": "Enter a valid email address."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Hosted contact pipeline; no visitor file attachment."
-    },
-    "telemetry": [
-      "cta-click"
-    ]
-  }
-],
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email must be a valid address",
+          "message": "Enter a valid email address."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Hosted contact pipeline; no visitor file attachment."
+      },
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "0ca0a2b39a1198ac65e2cfe54a828882b1c4de8206ef0db5084e56ef268927eb",
   "assetPlan": [
-  {
-    "path": "/images/entities/cmp-cloud.svg",
-    "subject": "Cloud fixes",
-    "purpose": "",
-    "alt": "Cloud fixes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-cloud",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-batch.svg",
-    "subject": "Batch edit",
-    "purpose": "",
-    "alt": "Batch edit",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-queue.svg",
-    "subject": "Queue",
-    "purpose": "",
-    "alt": "Queue",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-queue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-file.svg",
-    "subject": "Max file size",
-    "purpose": "",
-    "alt": "Max file size",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-file",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-pay.svg",
-    "subject": "How you pay",
-    "purpose": "",
-    "alt": "How you pay",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-pay",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/cmp-cloud.svg",
+      "subject": "Cloud fixes",
+      "purpose": "",
+      "alt": "Cloud fixes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-cloud",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-batch.svg",
+      "subject": "Batch edit",
+      "purpose": "",
+      "alt": "Batch edit",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-queue.svg",
+      "subject": "Queue",
+      "purpose": "",
+      "alt": "Queue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-file.svg",
+      "subject": "Max file size",
+      "purpose": "",
+      "alt": "Max file size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-pay.svg",
+      "subject": "How you pay",
+      "purpose": "",
+      "alt": "How you pay",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-pay",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#eef1f5;--surface:#ffffff;--surface-alt:#f7f9fb;--text:#1b2430;--text-soft:#43505e;--accent:#0d7a5f;--on-accent:#ffffff;--line:#d4dbe3;--radius:10px;--radius-small:6px;--marquee:#0d7a5f;--font-display:'Bricolage Grotesque',sans-serif;--font-body:'Public Sans',sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;line-height:1.15;}a{color:var(--accent);text-underline-offset:2px;}.ss-tool{background:var(--surface);border-radius:var(--radius);}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);}::selection{background:var(--accent);color:var(--on-accent);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}footer,.closing-band{background:#17222c;color:#dfe6ec;}footer a,.closing-band a{color:#bcd6cc;}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "image-text-editor",
-    "contact-message"
+    "executableCapabilityIds": [
+      "image-text-editor",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Edit text in an image",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Edit text in an image",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Text Edit in Image is an independent site run by its owner. It is not affiliated with any editing tool it names, and edited images should be checked before you rely on them.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Text Edit in Image is an independent site run by its owner. It is not affiliated with any editing tool it names, and edited images should be checked before you rely on them."
 }

@@ -1,0 +1,84 @@
+{
+  "title": "About Text Edit in Image",
+  "description": "What Text Edit in Image is, who it is for and how the free in-browser text replacement works: your file stays on your device and no account is needed.",
+  "h1": "About Text Edit in Image",
+  "heroText": "Text Edit in Image is a free browser tool that replaces text inside a picture while keeping the original look. Drop in a JPG, PNG or WebP, frame the words, and download a clean image — no sign-up, no watermark, no upload.",
+  "ctas": [
+    {
+      "label": "Edit text in an image now",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "title": "What Text Edit in Image is and who it is for",
+      "body": "Text Edit in Image does one job: it changes the wording that is baked into a picture — a screenshot, a product shot, a sign, a slide — so the result still reads as the original image, not as something pasted over it. The free edit runs in the tab you have open, and the finished image exports as a PNG at the original pixel size.",
+      "items": [
+        {
+          "title": "Who it is for",
+          "body": "Anyone whose picture says something it should no longer say: a shop updating a price on a product photo, a student fixing a typo in a diagram, a support agent correcting a screenshot, a translator localising a sign. If the text is part of the image itself, this is the tool for it."
+        },
+        {
+          "title": "What it does well",
+          "body": "Short replacements on flat or gently textured backgrounds — labels, captions, prices, headings. The tool patches the area behind the old words and draws the new text in a font, size and colour you can match to the original."
+        },
+        {
+          "title": "What it is not",
+          "body": "Not a general photo editor. It does not restyle whole designs or retouch subjects, and the free edit works on one image at a time. When a background is too busy for a clean patch, the tool tells you plainly rather than handing you a broken result."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How the free in-browser text replacement works",
+      "body": "There is no processing step on a server to wait for: the whole edit is a small program your browser runs on your own file. That is why it is instant, why it is free, and why your image never leaves your device.",
+      "steps": [
+        {
+          "title": "Open the image",
+          "body": "Drop a JPG, PNG or WebP into the tool, or paste one from your clipboard."
+        },
+        {
+          "title": "Frame the words",
+          "body": "Drag a box around the text you want to change. The tool reads the pixels around it — background colour, texture and the edge of the label."
+        },
+        {
+          "title": "Replace the text",
+          "body": "The old words are covered with a patch matched to the background, and your new text is drawn over it in a font, size and colour that sit with the rest of the image."
+        },
+        {
+          "title": "Check and download",
+          "body": "Zoom in on the result before you export, then save the finished image as a PNG at the original pixel size, with no watermark."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your files stay on your device",
+      "body": "The free edit never uploads your file. Opening the image, patching the background, drawing the new text and exporting the PNG all happen inside your own browser tab, so the picture is not stored on any server and no account is needed to use the tool. Close the tab and the job is over. The one exception is the paid cloud fix for difficult backgrounds, which sends your input to the site's server; it is not kept after the request. [The privacy policy](/privacy/) has the detail."
+    },
+    {
+      "id": "contact",
+      "title": "Contact and refunds",
+      "body": "A wrong result, a missing feature or a privacy request goes through [the contact form](/contact/). If you have bought a cloud fix or a plan, [the refund policy](/refund/) explains when an order can be refunded and how to ask. The free browser edit needs no purchase, so there is nothing to refund there."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the tool really free?",
+      "answer": "Yes. The browser edit is free with no sign-up, no watermark and no limit on how many images you fix one at a time."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The free edit runs without one — you open the page, fix your image and download it."
+    },
+    {
+      "question": "Where does my image go while I edit it?",
+      "answer": "Nowhere. The free edit is processed on your own device, inside the browser tab; the file is never uploaded to a server."
+    },
+    {
+      "question": "Which formats can I open and save?",
+      "answer": "JPG, PNG and WebP can be opened. The finished image saves as a PNG at the image's original pixel size."
+    }
+  ]
+}
