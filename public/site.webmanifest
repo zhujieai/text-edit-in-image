@@ -1,0 +1,16 @@
+{
+  "name": "Text Edit in Image",
+  "short_name": "Text Edit in Image",
+  "description": "Change or replace text in any image in your browser. Free, no watermark, no sign-up: match the original font and colours, then export PNG or JPG.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef1f5",
+  "theme_color": "#eef1f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

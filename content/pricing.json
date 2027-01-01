@@ -1,0 +1,210 @@
+{
+  "title": "Pricing – Free Tool and Paid Plans | Text Edit in Image",
+  "description": "Text Edit in Image pricing: the browser edit is free, cloud AI background inpaint starts at $6 for 20 images or $7 a month. Compare Pro, Studio and the one-time pack.",
+  "h1": "Text Edit in Image pricing",
+  "heroText": "Text Edit in Image is free to use in your browser, and plans exist for one job: replacing text on backgrounds a browser edit cannot clean, such as textured paper, gradients or busy product photos. Pick a plan by how often that happens to you.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan buys cloud AI background inpaint: the cloud rebuilds what is behind the old text so the replacement sits on a clean background. All plans include everything the free browser edit gives, still watermark-free.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full edit on your own device: upload, select, replace, style match. Watermark-free export at original resolution, as many images as you like, up to 20 MB per image. No sign-in, images never leave your device."
+        },
+        {
+          "title": "Pro",
+          "body": "$2 for your first month, new customers only, then $7 a month. 30 cloud fixes a month, batch edit up to 10 images at once, priority queue, files up to 100 MB."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$5.83 a month, save 17%, billed $70 yearly. The same 30 cloud fixes, batch of 10 and priority queue as Pro monthly, one payment a year."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. 150 cloud fixes a month, batch edit up to 50 images at once, highest priority queue, files up to 100 MB. For teams editing listings, posters and screenshots weekly."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$15.83 a month, save 17%, billed $190 yearly. The same 150 cloud fixes, batch of 50 and highest priority queue as Studio monthly."
+        },
+        {
+          "title": "20 Cloud Fixes",
+          "body": "$6 once. 20 cloud fixes that never expire, one at a time. For a few certificates or posters a year, with no subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The free browser edit needs no plan; the rows below are what paying changes.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "20 Cloud Fixes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud fixes",
+              "0",
+              "30 a month",
+              "150 a month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-cloud",
+            "observedAt": "2027-01-01"
+          },
+          {
+            "cells": [
+              "Batch edit",
+              "One image",
+              "Up to 10 at once",
+              "Up to 50 at once"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "observedAt": "2027-01-01"
+          },
+          {
+            "cells": [
+              "Queue",
+              "Not applicable",
+              "Priority",
+              "Highest"
+            ],
+            "status": "working",
+            "recordKey": "cmp-queue",
+            "observedAt": "2027-01-01"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "20 MB",
+              "100 MB",
+              "100 MB"
+            ],
+            "status": "working",
+            "recordKey": "cmp-file",
+            "observedAt": "2027-01-01"
+          },
+          {
+            "cells": [
+              "How you pay",
+              "Nothing",
+              "Monthly or yearly",
+              "Monthly or yearly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-pay",
+            "observedAt": "2027-01-01"
+          }
+        ],
+        "lastCheckedAt": "2027-01-01"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How plans bill, renew and end."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to unused cloud fixes when I cancel?",
+      "answer": "Allowances reset at the start of each billing cycle and unused fixes do not carry over. Cancelling keeps your plan active to the end of the period you paid for. Pack fixes never expire, so cancelling a subscription never touches them."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Unused subscription time is refundable within 14 days of the charge, and one-time packs are refundable while unopened. See [the refund policy](/refund/) for eligibility, process and timing."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel in your account settings at any time; no email or waiting period is required. You keep your allowance until the end of the period you paid for. [Contact us](/contact/) if that does not work."
+    },
+    {
+      "question": "Is tax included in the price?",
+      "answer": "The hosted checkout states any tax that applies to your location before you confirm payment, so the total you see at checkout is what you pay."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Text Edit in Image",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "70",
+            "priceCurrency": "USD",
+            "description": "per year"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "190",
+            "priceCurrency": "USD",
+            "description": "per year"
+          },
+          {
+            "@type": "Offer",
+            "name": "20 Cloud Fixes",
+            "price": "6",
+            "priceCurrency": "USD",
+            "description": "one-time"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unused subscription time is refundable within 14 days; unopened packs are refundable. See the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in account settings anytime; the plan runs to the end of the paid period."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

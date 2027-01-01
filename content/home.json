@@ -1,0 +1,307 @@
+{
+  "title": "Text Edit In Image – Free Online Image Text Editor",
+  "description": "Change or replace text in any image in your browser. Free, no watermark, no sign-up: match the original font and colours, then export PNG or JPG.",
+  "h1": "Edit text in an image online — free, no sign-up",
+  "heroText": "Yes, you can edit text in an image for free, right here. Upload the picture, select the words to change, type the new text, and download a clean PNG with no watermark. This browser based editor works without an account, and the free job runs on your own device, so your file is never uploaded. Cloud AI background fill and HD export are on the [free and paid plans](/pricing/) when a fix needs them.",
+  "ctas": [
+    {
+      "label": "Start editing your image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "To edit text in an image, you replace the flat pixels of the old words with new words that match the surrounding style. A normal photo editor cannot do this, because the letters are part of the picture, not a text layer you can click and retype. This tool covers the original text with a patch that matches the background, then draws your new words on top in a font matched to the original, at the size and color the old words used. You get the finished image back in the same session, on this page, exported without a watermark at the original resolution. No install, no account, and nothing to learn first: the four steps below take most people under two minutes on a clear screenshot or a product photo. The same method handles change text in image jobs of every kind, from a wrong price to a translated caption, because it works on the pixels themselves rather than on a file format that happens to contain text. Searchers who type text edit in image usually arrive with one of those files already open, and the steps below are sized for exactly that moment."
+    },
+    {
+      "id": "tool",
+      "title": "The editor",
+      "body": "Give it a photo, screenshot or poster with text in it. You get back the same picture with the words changed to yours, ready to download as a PNG. The free job runs entirely in your browser: no sign-up, no daily count, nothing sent anywhere. When a fix needs a cloud model, such as rebuilding a busy background or exporting larger than the original, that is what the [paid plans](/pricing/) sell. In other words, text edit in image here means a finished, unbranded file on the first screen, not a preview with the save held back."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps to edit text in image files, all on this page. Each one takes seconds on a normal image, and the order matters: a clean selection is what every later step depends on. The phrase text edit in image covers all of them: replacing, adding or clearing words inside a picture.",
+      "items": [
+        {
+          "title": "What the editor reads from your selection",
+          "body": "Letter shapes, so it can match the original font. Background colors at the box edge, so the patch blends. The baseline the old words sat on, so your new words land level instead of floating."
+        },
+        {
+          "title": "Why patches beat retyping onto a blank layer",
+          "body": "Retyping over a photo means rebuilding the background by hand. The patch fills it from the image itself, which is why flat backgrounds come out invisible and why busy ones are the honest limit named below."
+        },
+        {
+          "title": "Where the work happens",
+          "body": "In your browser, on your device. That is what keeps the free path free: no upload, no queue, and your file never sits on someone else's server."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Upload the image",
+          "body": "Drop in a JPG, PNG or WebP from your computer or phone, or paste one straight from your clipboard. The file stays on your device; the free job never uploads it, so nothing leaves your browser while you work, and the tool works offline once the page has loaded."
+        },
+        {
+          "title": "Select the words to change",
+          "body": "Drag a box around the text you want to replace. Keep the box snug: a tight selection gives the editor a clean read of the letter shapes and the background it has to blend into. The editor reads the colors around the box and covers the original text with a patch that matches them, so no trace of the old words shows through."
+        },
+        {
+          "title": "Type the new text",
+          "body": "Enter your replacement. The tool picks a font from the shapes in your selection to match the original font, and you can nudge the size up or down against the box you drew. If the first render sits a shade off, use the color picker to lift the exact text color straight from the picture instead of guessing a hex value."
+        },
+        {
+          "title": "Check the result at full size",
+          "body": "Zoom to 100% before you export. Look at three things: the new words sit on the same baseline as any surrounding text, the patch under them shows no rectangle edge, and the letter spacing feels like the rest of the image. Two seconds of checking catches almost every fix that would otherwise look off."
+        },
+        {
+          "title": "Download a clean PNG",
+          "body": "Export the finished image at its original pixel size. The download is a PNG export with no watermark and no account required, and you can repeat the whole job on another image straight away. This is the whole free product, not a trial of it."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked examples",
+      "body": "Four jobs this tool is used for, each with what a good result looks like, how to check yours, and what to do when the first try is not clean. They cover the four situations that make up almost every edit text in image request: a number that changed, a screenshot with stale copy, a date on a formal document, and a caption to rewrite. Whatever the file, text edit in image jobs share one check: at 100% zoom the new words should be indistinguishable from the ones around them.",
+      "steps": [
+        {
+          "title": "Fix a price tag on a product photo",
+          "body": "A shop photo says $49 and the price changed to $59. Select the old price, type 59, and the patch fills the label background behind it. Check the result at 100%: the digits should sit on the same baseline as the rest of the label, and the label edge under the box should stay a straight line. Troubleshooting: if the background behind the price is a busy pattern, keep the selection box tight around the digits only; a wide box forces the patch to invent more background than it needs."
+        },
+        {
+          "title": "Edit text in a screenshot",
+          "body": "A UI screenshot shows an old version number, placeholder copy or a name you need to change before sharing. Select the line, replace it, and the patch matches the flat panel color behind it. Screenshots are the easiest case there is: solid backgrounds and known fonts, so edit text in screenshot jobs come out clean almost every time. Check that the new line is left-aligned with the line above and that the letters look as crisp as the rest of the capture. Troubleshooting: pixel or heavily hinted fonts can render slightly bolder; drop the font size one step and compare again."
+        },
+        {
+          "title": "Update a poster or certificate",
+          "body": "A certificate carries last year's date, or an event poster has the wrong room number. Replace text in image files like these by selecting only the characters that change, not the whole line, so the rest of the typography stays untouched. Check that the date digits match the height of the neighbouring ones and sit on the same baseline. Troubleshooting: if the text sits over a gradient or a photo, the free patch may leave a visible seam; that is the case the paid cloud fix is for, where AI background fill rebuilds the area behind the words instead of patching it."
+        },
+        {
+          "title": "Change text in image memes and name plates",
+          "body": "A meme template says one thing and you want it to say another, or a name plate in a group photo needs correcting. Select the caption, type yours, and keep the font size the tool detected so the joke lands the way the template intended. Check that the caption block keeps its original alignment, centred or left as it was. Troubleshooting: white meme text on a photo background patches well at the top of an image, where skies and walls are flat; near faces or hands, expect a seam and keep the box minimal."
+        },
+        {
+          "title": "Correct a typo on a printed scan",
+          "body": "A scanned menu, form or certificate has one misspelled word. Select the word, type the correction, and match the size the detection reports. Check at 100% that the corrected word's ink weight matches the surrounding print: scans are slightly softer than screenshots, so an overly crisp patch stands out. Troubleshooting: if the scan is skewed, the patch may sit level while the line drifts; straighten the scan first, or select a shorter run of letters so the offset stays invisible."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the free editor can and cannot do",
+      "body": "The free path runs on your device, so its limits are the limits of honest pixel work. Knowing them before you start saves you a bad export — and explains why every page here names them rather than promising that to edit text in image always looks perfect, which no tool can honestly claim. People arrive from search using text edit in image as the phrase for the job; whatever wording brought you here, the same limits and the same free path apply.",
+      "items": [
+        {
+          "title": "Solid backgrounds patch perfectly",
+          "body": "Walls, panels, skies, label backgrounds: when the area behind the words is flat or a simple gradient, the covered text is invisible. Most screenshots and product shots fall in this group."
+        },
+        {
+          "title": "Busy backgrounds leave seams",
+          "body": "Text over grass, fabric, a face or a detailed photo is the hard case. The free patch fills with nearby color, which can smear. The cloud fix rebuilds the area with AI background fill instead; it is on the [paid plans](/pricing/), not the free path."
+        },
+        {
+          "title": "Font detection is a close match, not a licence",
+          "body": "The tool identifies a font from the shapes in your selection to match the original font well on common faces, and approximates on rare or heavily stylised ones. Nudge the size and use the color picker when the first render is a hair off. Handwritten lettering is the weakest case."
+        },
+        {
+          "title": "Free export keeps the original size",
+          "body": "Free exports are PNG at the image's original pixel size. HD export to larger sizes, JPG on request, and processing many images in one batch are paid plan features, because they run on the site's server rather than your device."
+        },
+        {
+          "title": "This site is the free outlier, not the norm",
+          "body": "Most editors you will meet gate this job: Canva keeps its editor behind a sign-up wall ([canva.com/pricing](https://www.canva.com/pricing/), checked 1 January 2027), Pixlr limits free saves to three a day on its subscription plans ([pixlr.com/pricing](https://pixlr.com/pricing/), checked 1 January 2027), and the one direct browser rival, ImageTextEdit, shows a preview but gates the download behind sign-up and payment ([imagetextedit.com](https://imagetextedit.com/), checked 1 January 2027). This page's editor gives the whole fix and the download free, because it runs in your browser."
+        },
+        {
+          "title": "Photos of text are not OCR-perfect",
+          "body": "The editor does not need to read the old words to replace them, but angled or low-contrast photos of printed text can defeat the shape detection that picks the font. Shoot square, in even light, and select one line at a time."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask before starting",
+      "body": "Quick answers to what people check before they paste a picture in. The pricing page carries the full plan details."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this really free, with no watermark?",
+      "answer": "Yes. The free path runs entirely in your browser, so there is no watermark on the download and no sign-up or daily limit stands between you and the tool. Paid plans exist for the jobs a browser cannot do on its own: cloud background rebuilding, HD export and batch processing."
+    },
+    {
+      "question": "Is my image uploaded to a server?",
+      "answer": "Not on the free path. The editing happens inside your browser tab and the file never leaves your device, which is why the tool works without an account. Only a paid cloud job sends your image to the site's server, and only the image needed for that one fix."
+    },
+    {
+      "question": "What file formats can I use and get back?",
+      "answer": "You can open JPG, PNG and WebP files, including screenshots pasted from your clipboard. Every free export is a PNG at the image's original size, which keeps text edges crisp. A specific export format or an enlarged HD export is on the paid plans."
+    },
+    {
+      "question": "Can I add text to an image that has no text yet?",
+      "answer": "Yes. The same editor that replaces existing words can add text to image files from scratch: click where the words should go and type. Everything else works the same, including font matching, the color picker and the watermark-free download."
+    },
+    {
+      "question": "Can I erase text from an image completely?",
+      "answer": "Yes. Select the words and clear the text field: the patch still covers the original text and fills the area with the surrounding background, which removes the writing without cropping. For text sitting on a busy photo, the cloud background rebuild gives the cleaner result."
+    },
+    {
+      "question": "Can I change text in image files again later?",
+      "answer": "Yes. The editor does not lock or brand your file, so you can re-edit an exported image, or download a copy and come back next week to change text in image files again with no account and no fresh limits. Your last edit stays in the tab until you close it."
+    },
+    {
+      "question": "How much do the paid plans cost?",
+      "answer": "Pro is $7 a month for 30 cloud images, with a $2 first month for new customers, and Studio is $19 a month for 150 images. Both have yearly options and there is a one-time pack of 20 cloud fixes for $6. The full breakdown is on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Something in my result looks wrong — can I report it?",
+      "answer": "Yes. Write through the form on the [contact page](/contact/) and include the image, the text you selected and what you expected instead. Reports about a wrong font match or a patch seam go straight to the owner."
+    },
+    {
+      "question": "Does the free editor put a limit on how many images I fix?",
+      "answer": "No. Because edit text in image on the free path is done by your own device, there is no counter, no queue and no quota to watch. The limits that exist are practical ones: file size your browser can handle comfortably and the background types described above."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "Text Edit in Image is an independent site run by its owner. It does one job, editing words inside pictures, and is not affiliated with Canva, Pixlr, ImageTextEdit or any other editor named on these pages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/#editor",
+        "name": "Text Edit in Image",
+        "url": "https://site.example/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "Free browser based editor to edit text in image files: replace text in photos, screenshots and posters, match the original font and download a PNG with no watermark.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "7.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "19.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Text Edit in Image"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this really free, with no watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free path runs entirely in your browser, so there is no watermark on the download and no sign-up or daily limit. Paid plans exist for the jobs a browser cannot do on its own: cloud background rebuilding, HD export and batch processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my image uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the free path. Editing happens inside your browser tab and the file never leaves your device. Only a paid cloud job sends your image to the site's server, and only the image needed for that one fix."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file formats can I use and get back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can open JPG, PNG and WebP files. Every free export is a PNG at the image's original size. Specific export formats and enlarged HD export are on the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add text to an image that has no text yet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same editor can add text to image files from scratch: click where the words should go and type, then export a watermark-free PNG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I erase text from an image completely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select the words and clear the text field: the patch covers the original text and fills the area with the surrounding background."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change text in image files again later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The editor does not lock or brand your file, so you can re-edit an exported image at any time, with no account and no fresh limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much do the paid plans cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro is $7 a month for 30 cloud images with a $2 first month for new customers, Studio is $19 a month for 150 images, and a one-time pack of 20 cloud fixes costs $6."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something in my result looks wrong — can I report it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Write through the form on the contact page and include the image, the text you selected and what you expected instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Text Edit in Image is an independent site run by its owner, not affiliated with Canva, Pixlr, ImageTextEdit or any other editor named on these pages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

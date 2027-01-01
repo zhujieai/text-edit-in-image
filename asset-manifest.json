@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/cmp-cloud.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-queue.svg",
+    "/images/entities/cmp-file.svg",
+    "/images/entities/cmp-pay.svg"
+  ],
+  "missing": []
+}

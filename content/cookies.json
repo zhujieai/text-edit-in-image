@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Policy — Text Edit in Image",
+  "description": "Cookie Policy for Text Edit in Image: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Text Edit in Image. Practices change only after this page is updated.",
+  "ctas": [],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2027-01-01"
+  },
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever enabled, this page is updated first and consent is asked before any of them is set."
+    },
+    {
+      "id": "consent",
+      "title": "Consent",
+      "body": "Because the only cookies are ones strictly needed for the features you choose to use, no consent banner is shown. Using sign-in or checkout is the choice that sets them."
+    },
+    {
+      "id": "withdrawal",
+      "title": "Withdrawing consent",
+      "body": "Clear this site's cookies in your browser settings at any time; sign-in and checkout will set them again the next time you use those features. The [privacy policy](/privacy/) covers everything else the site handles."
+    },
+    {
+      "id": "contact",
+      "title": "How to reach the operator",
+      "body": "Questions about this policy go through the form on [the contact page](/contact/). The operator answers from the address given there."
+    }
+  ]
+}

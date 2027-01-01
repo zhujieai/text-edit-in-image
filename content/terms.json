@@ -1,0 +1,34 @@
+{
+  "title": "Terms of Service – Text Edit in Image",
+  "description": "The terms for using Text Edit in Image: acceptable use, the warranty boundary, liability, account termination, and the site's independence from the brands it names.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Text Edit in Image. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Edit only material you have the right to change. Do not use the site to forge documents, mislead people about what an image shows, or break the law of your country. Accounts used this way are terminated."
+    },
+    {
+      "id": "warranty",
+      "title": "Warranty boundary",
+      "body": "The service is provided as it is, with no guarantee of a specific result: cloud text replacement can misjudge a complex background, and you check the output before using it."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the site's owner is not liable for indirect or consequential loss arising from your use of the service or from an output you rely on."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site and cancel a plan at any time; cancelling keeps your plan active to the end of the paid period. The owner can suspend an account that breaks these terms. Refund eligibility is on [the refund page](/refund/)."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Text Edit in Image is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any brand it names, including editing tools mentioned in its comparisons."
+    }
+  ]
+}

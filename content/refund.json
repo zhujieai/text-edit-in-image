@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy — Text Edit in Image",
+  "description": "Refund Policy for Text Edit in Image: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Text Edit in Image. Practices change only after this page is updated.",
+  "ctas": [],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2027-01-01"
+  },
+  "sections": [
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax are charged when you buy. A subscription charge is refundable within 14 days of it if you have not used your cloud fix allowance that cycle. A one-time pack is refundable while no fix from it has been used. Refunds past these points are considered case by case for a service that plainly failed, such as a cloud fix that returned nothing."
+    },
+    {
+      "id": "process",
+      "title": "How to ask",
+      "body": "Write through the form on [the contact page](/contact/) with the email on the account and the date of the charge. Cancellation itself is separate and self-service in account settings; cancelling does not by itself return past charges."
+    },
+    {
+      "id": "timing",
+      "title": "When the money arrives",
+      "body": "Approved refunds are issued to the original payment method through the hosted checkout. Your payment provider posts the money within its own usual timeframe, typically a few business days. Tax collected with the charge is returned with it."
+    }
+  ]
+}

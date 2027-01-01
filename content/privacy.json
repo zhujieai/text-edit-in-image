@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy – Text Edit in Image",
+  "description": "What Text Edit in Image stores, who processes it and for how long: image edits, account email, payment details, and the cookies sign-in and checkout need.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what the site receives, who processes it, how long it is kept and how to have it removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What the site handles",
+      "body": "",
+      "items": [
+        {
+          "title": "Your edits",
+          "body": "Files, text and settings you give the tool are used only to do the job you asked for. The free browser edit runs on your device and the file never leaves it. Each cloud fix sends your input to the site's server, and it is not kept after the request unless you save it."
+        },
+        {
+          "title": "Account email",
+          "body": "Taken at sign-in for purchases, receipts and notices. Kept while the account is open, then deleted on request. Processed by the site's sign-in provider."
+        },
+        {
+          "title": "Payment details",
+          "body": "Entered at checkout and held by the hosted payment provider, never by this site."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its outcome and rough size) to keep the service working and to detect abuse. No file content is recorded, and job summaries are not shared."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site sets no advertising or tracking cookies. Only the cookies sign-in and checkout need are used, so no consent banner is required. Clearing this site's cookies in your browser withdraws them; [the cookies page](/cookies/) has the detail."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and contact",
+      "body": "You can ask for your account and its data to be deleted at any time. Write through the form on [the contact page](/contact/) and include the email on the account. The law of your home country applies where it is stricter than this page."
+    }
+  ]
+}
