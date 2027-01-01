@@ -57,8 +57,7 @@
               "150 a month"
             ],
             "status": "working",
-            "recordKey": "cmp-cloud",
-            "observedAt": "2027-01-01"
+            "recordKey": "cmp-cloud"
           },
           {
             "cells": [
@@ -68,8 +67,7 @@
               "Up to 50 at once"
             ],
             "status": "working",
-            "recordKey": "cmp-batch",
-            "observedAt": "2027-01-01"
+            "recordKey": "cmp-batch"
           },
           {
             "cells": [
@@ -79,8 +77,7 @@
               "Highest"
             ],
             "status": "working",
-            "recordKey": "cmp-queue",
-            "observedAt": "2027-01-01"
+            "recordKey": "cmp-queue"
           },
           {
             "cells": [
@@ -90,8 +87,7 @@
               "100 MB"
             ],
             "status": "working",
-            "recordKey": "cmp-file",
-            "observedAt": "2027-01-01"
+            "recordKey": "cmp-file"
           },
           {
             "cells": [
@@ -101,11 +97,9 @@
               "Monthly or yearly"
             ],
             "status": "working",
-            "recordKey": "cmp-pay",
-            "observedAt": "2027-01-01"
+            "recordKey": "cmp-pay"
           }
-        ],
-        "lastCheckedAt": "2027-01-01"
+        ]
       }
     },
     {

@@ -38,7 +38,7 @@ const primary = {
   // — the editor: the fields —
   replacementPlaceholder: "Type the new words",
   selectionPlaceholder: "x, y, w × h — or drag a box",
-  fontSizePlaceholder: "Same as original",
+  fontSizePlaceholder: "Original",
   textColorEyedropper: "Pick from image",
   labelSource: "Your image",
   labelSelection: "Selection",

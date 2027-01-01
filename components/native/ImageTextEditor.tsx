@@ -176,6 +176,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const displayRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
   const resultUrlRef = useRef<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const box = useMemo(() => parseSelection(selection), [selection]);
   const hasImage = fileName !== null && sourceRef.current !== null;
@@ -571,6 +572,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
               file={
                 <input
                   id="ed-file"
+                  ref={fileInputRef}
                   type="file"
                   accept={ACCEPTED_TYPES.join(",")}
                   onChange={(event) => onFile(event.target.files?.[0])}
@@ -646,9 +648,16 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
               </button>
             ) : null}
 
-            <PrimaryAction onClick={applyFix} disabled={!hasImage || state === "working"} hint={hasImage ? undefined : t.errNoImage}>
-              {state === "working" ? t.applyWorking : t.applyButton}
-            </PrimaryAction>
+            {hasImage ? (
+              <PrimaryAction onClick={applyFix} disabled={state === "working"}>
+                {state === "working" ? t.applyWorking : t.applyButton}
+              </PrimaryAction>
+            ) : (
+              /* Nothing chosen yet: the one primary action opens the file picker. */
+              <PrimaryAction onClick={() => fileInputRef.current?.click()}>
+                {t.dropChoose}
+              </PrimaryAction>
+            )}
 
             {state === "error" && errorText ? (
               <p role="alert" className="ss-status ss-status-bad">{errorText}</p>

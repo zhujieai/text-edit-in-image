@@ -51,8 +51,8 @@
 
 /* The image text editor's own parts (components/native/ImageTextEditor.tsx). */
 .ed-color-row { display: flex; gap: 0.5rem; min-inline-size: 0; }
-.ed-color-row > input[type="text"] { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; }
-.ed-color-row > input[type="color"] { box-sizing: border-box; flex: 0 0 auto; inline-size: 3.25rem; min-block-size: var(--ss-control, 44px); padding: 0.2rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); cursor: pointer; }
+.ed-color-row > input[type="text"] { flex: 1 1 auto; min-inline-size: 0; inline-size: 100%; padding-inline: 0.5rem; }
+.ed-color-row > input[type="color"] { box-sizing: border-box; flex: 0 0 auto; inline-size: 3rem; min-block-size: var(--ss-control, 44px); padding: 0.2rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); cursor: pointer; }
 .ss-field-control > :where(input[type="text"], input[type="number"]) { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; min-block-size: var(--ss-control, 44px); padding: 0.25rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: inherit; font: inherit; }
 .ed-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: var(--space-m, 1.5rem); border: 1.5px dashed color-mix(in srgb, var(--line) 60%, var(--text-muted, currentColor) 40%); border-radius: var(--radius); color: var(--text-muted, inherit); text-align: center; min-block-size: clamp(11rem, 23svh, 24rem); }
 .ed-empty svg { block-size: 4.25rem; inline-size: auto; opacity: 0.65; }

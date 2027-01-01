@@ -48,8 +48,6 @@ button,.ss-primary,.ss-secondary,input,select,textarea{font:inherit;}
   transition:background .15s ease,transform .05s ease;}
 .ss-primary:hover{background:var(--accent-ink);}
 .ss-primary:active{transform:translateY(1px);}
-.ss-primary[disabled],.ss-primary[aria-disabled="true"]{background:var(--accent-soft);color:var(--accent-ink);
-  border-color:var(--accent-line);cursor:not-allowed;transform:none;}
 .ss-secondary{background:var(--surface);color:var(--text);border:1px solid var(--line);
   border-radius:var(--radius-small);font-weight:600;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
 .ss-secondary:hover{border-color:var(--accent);background:var(--surface-alt);}
