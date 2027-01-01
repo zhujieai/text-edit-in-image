@@ -244,16 +244,31 @@ export function renderEdits(source: HTMLCanvasElement, ops: TextEditOp[]): EditO
     const { patch, ink, density } = analyzePatch(ctx, box);
     drawPatch(ctx, box, patch);
     if (op.text.trim().length) {
-      const font = matchFont(box, op.text, density, op.fontSize);
+      // Multi-line replacement: each \n becomes a line centred in its slot
+      // of the box, sized to the longest line so every line fits.
+      const lines = op.text.replace(/\r/g, "").split("\n").filter((line) => line.trim().length > 0);
+      const lineCount = Math.max(lines.length, 1);
+      const slotH = box.h / lineCount;
+      const probe = lines.reduce((longest, line) => (line.length > longest.length ? line : longest), "");
+      // Multi-line gets a small leading factor so the lines do not touch.
+      const font = matchFont(
+        { ...box, h: Math.max(4, Math.round(lineCount > 1 ? slotH * 0.86 : slotH)) },
+        probe || op.text,
+        density,
+        op.fontSize,
+      );
       ctx.save();
       ctx.font = `${font.weight} ${font.size}px ${font.stack}`;
       if (typeof ctx.letterSpacing === "string" || "letterSpacing" in ctx) ctx.letterSpacing = `${font.spacing}px`;
       ctx.fillStyle = op.color && op.color.trim() ? op.color.trim() : ink;
-      const metrics = ctx.measureText(op.text);
-      const ascent = metrics.actualBoundingBoxAscent || font.size * 0.7;
-      const descent = metrics.actualBoundingBoxDescent || 0;
-      const baseline = box.y + Math.max(ascent, Math.min(box.h, (box.h * ascent) / Math.max(ascent + descent, 1)));
-      ctx.fillText(op.text, box.x, baseline);
+      for (let index = 0; index < lines.length; index += 1) {
+        const metrics = ctx.measureText(lines[index]);
+        const ascent = metrics.actualBoundingBoxAscent || font.size * 0.7;
+        const descent = metrics.actualBoundingBoxDescent || 0;
+        const slotTop = box.y + slotH * index;
+        const baseline = slotTop + (slotH - (ascent + descent)) / 2 + ascent;
+        ctx.fillText(lines[index], box.x, baseline);
+      }
       ctx.restore();
       notes.push({ fontName: font.family, fontWeight: font.weight, fontSize: Math.round(font.size), patch: patch.kind, color: op.color && op.color.trim() ? op.color.trim() : ink });
     } else {
@@ -261,6 +276,178 @@ export function renderEdits(source: HTMLCanvasElement, ops: TextEditOp[]): EditO
     }
   }
   return { canvas, notes };
+}
+
+/** Find the words nearest a click on the picture. Around the click a window
+ * is read, the local background is estimated from its border ring, and the
+ * ink pixels (far from that background) nearest the click seed a flood fill.
+ * The fill's row band and column band are then grown over small gaps, so
+ * multi-line labels and spaced words come out as one box. */
+export function detectTextBox(canvas: HTMLCanvasElement, px: number, py: number): { x: number; y: number; w: number; h: number } | null {
+  if (!canvas.width || !canvas.height) return null;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true }) as Ctx2D;
+  if (!ctx) return null;
+  const win = {
+    x: Math.max(0, Math.floor(px) - 300),
+    y: Math.max(0, Math.floor(py) - 300),
+    w: 0,
+    h: 0,
+  };
+  win.w = Math.min(canvas.width, Math.floor(px) + 300) - win.x;
+  win.h = Math.min(canvas.height, Math.floor(py) + 300) - win.y;
+  if (win.w <= 0 || win.h <= 0) return null;
+  const data = ctx.getImageData(win.x, win.y, win.w, win.h).data;
+  const lx = Math.floor(px) - win.x;
+  const ly = Math.floor(py) - win.y;
+
+  // Background: the commonest coarse colour along the window's border ring.
+  const buckets = new Map<string, { n: number; r: number; g: number; b: number }>();
+  const note = (x: number, y: number) => {
+    const at = (y * win.w + x) * 4;
+    const key = `${data[at] >> 4}:${data[at + 1] >> 4}:${data[at + 2] >> 4}`;
+    const cur = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+    cur.n += 1;
+    cur.r += data[at];
+    cur.g += data[at + 1];
+    cur.b += data[at + 2];
+    buckets.set(key, cur);
+  };
+  for (let x = 0; x < win.w; x += 1) {
+    note(x, 0);
+    note(x, win.h - 1);
+  }
+  for (let y = 0; y < win.h; y += 1) {
+    note(0, y);
+    note(win.w - 1, y);
+  }
+  if (buckets.size === 0) return null;
+  let bg = { r: 255, g: 255, b: 255 };
+  let bestN = 0;
+  for (const cur of buckets.values()) {
+    if (cur.n > bestN) {
+      bestN = cur.n;
+      bg = { r: cur.r / cur.n, g: cur.g / cur.n, b: cur.b / cur.n };
+    }
+  }
+
+  // Ink mask, then the ink pixel nearest the click as the flood seed.
+  const ink = new Uint8Array(win.w * win.h);
+  let seed = -1;
+  let seedDist = Number.POSITIVE_INFINITY;
+  for (let y = 0; y < win.h; y += 1) {
+    for (let x = 0; x < win.w; x += 1) {
+      const at = (y * win.w + x) * 4;
+      const dr = data[at] - bg.r;
+      const dg = data[at + 1] - bg.g;
+      const db = data[at + 2] - bg.b;
+      if (Math.sqrt(dr * dr + dg * dg + db * db) > 60) {
+        const idx = y * win.w + x;
+        ink[idx] = 1;
+        const d = (x - lx) * (x - lx) + (y - ly) * (y - ly);
+        if (d < seedDist) {
+          seedDist = d;
+          seed = idx;
+        }
+      }
+    }
+  }
+  if (seed < 0 || seedDist > 80 * 80) return null;
+
+  // Flood the connected ink around the seed (8-neighbour, capped).
+  const visited = new Uint8Array(win.w * win.h);
+  const stack = [seed];
+  visited[seed] = 1;
+  let ry0 = win.h;
+  let ry1 = -1;
+  let rx0 = win.w;
+  let rx1 = -1;
+  let count = 0;
+  while (stack.length && count < 40000) {
+    const idx = stack.pop() as number;
+    const x = idx % win.w;
+    const y = (idx - x) / win.w;
+    count += 1;
+    if (y < ry0) ry0 = y;
+    if (y > ry1) ry1 = y;
+    if (x < rx0) rx0 = x;
+    if (x > rx1) rx1 = x;
+    for (let dy = -1; dy <= 1; dy += 1) {
+      const ny = y + dy;
+      if (ny < 0 || ny >= win.h) continue;
+      for (let dx = -1; dx <= 1; dx += 1) {
+        const nx = x + dx;
+        if (nx < 0 || nx >= win.w) continue;
+        const nIdx = ny * win.w + nx;
+        if (ink[nIdx] && !visited[nIdx]) {
+          visited[nIdx] = 1;
+          stack.push(nIdx);
+        }
+      }
+    }
+  }
+  if (ry1 < 0) return null;
+  const bandH = Math.max(ry1 - ry0 + 1, 5);
+
+  // The text band: merge neighbouring ink rows, so nearby lines of one label
+  // stay together while a far-away line does not join in.
+  const rowsWithInk: boolean[] = new Array(win.h).fill(false);
+  for (let y = 0; y < win.h; y += 1) {
+    for (let x = 0; x < win.w; x += 1) {
+      if (ink[y * win.w + x]) {
+        rowsWithInk[y] = true;
+        break;
+      }
+    }
+  }
+  const rowGap = Math.max(4, Math.round(bandH * 0.75));
+  const rowRuns: { y0: number; y1: number }[] = [];
+  let rowRun: { y0: number; y1: number } | null = null;
+  for (let y = 0; y < win.h; y += 1) {
+    if (rowsWithInk[y]) {
+      if (rowRun && y - rowRun.y1 <= rowGap) rowRun.y1 = y;
+      else {
+        if (rowRun) rowRuns.push(rowRun);
+        rowRun = { y0: y, y1: y };
+      }
+    }
+  }
+  if (rowRun) rowRuns.push(rowRun);
+  const band = rowRuns.find((cur) => cur.y0 <= ry1 + rowGap && cur.y1 >= ry0 - rowGap) ?? { y0: ry0, y1: ry1 };
+
+  // The words: within the band, merge ink columns over small gaps so spaced
+  // words come out as one box.
+  const colsWithInk: boolean[] = new Array(win.w).fill(false);
+  for (let y = band.y0; y <= band.y1; y += 1) {
+    for (let x = 0; x < win.w; x += 1) {
+      if (ink[y * win.w + x]) colsWithInk[x] = true;
+    }
+  }
+  const colGap = Math.max(5, Math.round(bandH * 0.9));
+  const colRuns: { x0: number; x1: number }[] = [];
+  let colRun: { x0: number; x1: number } | null = null;
+  for (let x = 0; x < win.w; x += 1) {
+    if (colsWithInk[x]) {
+      if (colRun && x - colRun.x1 <= colGap) colRun.x1 = x;
+      else {
+        if (colRun) colRuns.push(colRun);
+        colRun = { x0: x, x1: x };
+      }
+    }
+  }
+  if (colRun) colRuns.push(colRun);
+  if (!colRuns.length) return null;
+  const cols = colRuns.find((cur) => cur.x0 <= rx1 + colGap && cur.x1 >= rx0 - colGap) ?? { x0: rx0, x1: rx1 };
+
+  const pad = 3;
+  const box = {
+    x: win.x + Math.max(0, cols.x0 - pad),
+    y: win.y + Math.max(0, band.y0 - pad),
+    w: Math.min(win.w, cols.x1 + pad + 1) - Math.max(0, cols.x0 - pad),
+    h: Math.min(win.h, band.y1 + pad + 1) - Math.max(0, band.y0 - pad),
+  };
+  box.w = Math.max(6, Math.min(box.w, canvas.width - box.x));
+  box.h = Math.max(6, Math.min(box.h, canvas.height - box.y));
+  return box;
 }
 
 export type EditRunOutcome = {

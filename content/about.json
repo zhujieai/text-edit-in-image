@@ -40,7 +40,7 @@
         },
         {
           "title": "Frame the words",
-          "body": "Drag a box around the text you want to change. The tool reads the pixels around it — background colour, texture and the edge of the label."
+          "body": "Click the words in the image, or drag a box around the text you want to change. The tool reads the pixels around it — background colour, texture and the edge of the label."
         },
         {
           "title": "Replace the text",

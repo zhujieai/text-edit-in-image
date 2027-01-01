@@ -30,8 +30,10 @@ const primary = {
 
   // — the editor: the canvas and the box —
   canvasLabel: "Your picture, with the selection box drawn on it",
-  canvasHint: "Drag on the picture to frame the words to change. Arrow keys nudge the box; hold Shift to stretch it.",
+  canvasHint: "Click the words in the image you want to change, or drag a box around them. Arrow keys nudge the box; hold Shift to stretch it.",
   boxReady: "Box set: {x}, {y}, {w} × {h} px",
+  selectionFound: "Words found under the click — type the new text below and apply the fix.",
+  selectionMiss: "No words found under the click — drag a box around them instead.",
   addBoxHint: "You can draw again after applying — each fix is one box.",
   clearBox: "Clear the box (Esc)",
 

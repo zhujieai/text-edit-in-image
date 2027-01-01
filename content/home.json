@@ -51,7 +51,7 @@
         },
         {
           "title": "Select the words to change",
-          "body": "Drag a box around the text you want to replace. Keep the box snug: a tight selection gives the editor a clean read of the letter shapes and the background it has to blend into. The editor reads the colors around the box and covers the original text with a patch that matches them, so no trace of the old words shows through."
+          "body": "Click the words in the picture, or drag a snug box around the text you want to replace. A tight selection gives the editor a clean read of the letter shapes and the background it has to blend into. The editor reads the colors around the selection and covers the original text with a patch that matches them, so no trace of the old words shows through."
         },
         {
           "title": "Type the new text",
