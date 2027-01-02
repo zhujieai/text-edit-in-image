@@ -22,6 +22,10 @@ export default function AboutPage({ content, config }: Props) {
 
   return (
     <SitePage config={config}>
+      {/* Readability: the closing note line (.ss-note) renders small and muted
+          on the dark closing band — page-scoped override (this style tag only
+          exists on /about) brightens it to white and raises it to body size. */}
+      <style>{" .ss-closing .ss-note{color:#ffffff;font-size:var(--step-0,1.0625rem);}"}</style>
       <Section level={1} title={content.h1} lead={content.heroText} />
 
       {what ? (
@@ -32,7 +36,8 @@ export default function AboutPage({ content, config }: Props) {
               {what.items.map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}</h3>
-                  <p>{withLinks(item.body ?? "")}</p>
+                  {/* Readability: .ss-topics p renders muted and small — darken to the site ink and raise to body size (AA contrast). */}
+                  <p style={{ color: "var(--text, #1b2430)", fontSize: "var(--step-0, 1.0625rem)" }}>{withLinks(item.body ?? "")}</p>
                 </li>
               ))}
             </ul>
