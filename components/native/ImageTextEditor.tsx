@@ -173,6 +173,9 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const [notes, setNotes] = useState<EditNote[]>([]);
   const [result, setResult] = useState<{ url: string; name: string; bytes: number } | null>(null);
   const [ops, setOps] = useState<TextEditOp[]>([]);
+  // The decoded picture's size as state, so the paint-on-mount effect below
+  // re-runs for every newly loaded image (a fresh object on each load).
+  const [sourceSize, setSourceSize] = useState<{ width: number; height: number } | null>(null);
 
   const sourceRef = useRef<HTMLCanvasElement | null>(null);
   const displayRef = useRef<HTMLCanvasElement | null>(null);
@@ -240,31 +243,48 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
       setReplacement("");
       if (blob.size > limit) {
         setFileName(null);
+        setSourceSize(null);
         setState("error");
         setErrorText(t.errTooLarge);
         return;
       }
       if (blob.type && !ACCEPTED_TYPES.includes(blob.type)) {
         setFileName(null);
+        setSourceSize(null);
         setState("error");
         setErrorText(t.errBadType);
         return;
       }
       try {
-        sourceRef.current = await decodeToCanvas(blob);
+        const decoded = await decodeToCanvas(blob);
+        sourceRef.current = decoded;
+        // No drawing here: the display canvas mounts with the picture in a
+        // later commit, and a draw racing that commit (requestAnimationFrame
+        // used to) finds no canvas and leaves the first upload blank. The
+        // paint-on-mount effect below owns this first draw.
+        setSourceSize({ width: decoded.width, height: decoded.height });
         setFileName(name);
         setIsSample(sample);
         setState("idle");
         resetView();
-        requestAnimationFrame(() => repaint([]));
       } catch {
         setFileName(null);
+        setSourceSize(null);
         setState("error");
         setErrorText(t.errDecode);
       }
     },
-    [clearResultUrl, limit, repaint, resetView, t],
+    [clearResultUrl, limit, resetView, t],
   );
+
+  // Paint once the display canvas actually exists: this effect runs after
+  // the commit that mounted it (hasImage flipped true), and sourceSize is a
+  // fresh object on every newly decoded picture, so later loads repaint too.
+  // Upload, drag, paste and the example all flow through loadBlob into here.
+  useEffect(() => {
+    if (!hasImage || !sourceSize) return;
+    repaint([]);
+  }, [hasImage, sourceSize, repaint]);
 
   const onFile = useCallback(
     (file: File | null | undefined) => {
