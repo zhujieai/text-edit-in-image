@@ -45,6 +45,32 @@
       "lastModified": "2027-01-01"
     },
     {
+      "path": "/edit-text-in-screenshot/",
+      "contentKey": "edit-text-in-screenshot",
+      "title": "Edit Text in Screenshot – Free Online Tool | Text Edit in Image",
+      "description": "Edit text in screenshot files right in your browser: the old words are covered with a background-matched patch and your new line is drawn in a matching font. Free, no watermark, no sign-up.",
+      "index": true,
+      "canonical": "/edit-text-in-screenshot/",
+      "navLabel": "Edit Text in Screenshot",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/edit-text-in-screenshot/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing – Free Tool and Paid Plans | Text Edit in Image",
@@ -387,6 +413,46 @@
     }
   },
   "routeCompositions": {
+    "/edit-text-in-screenshot/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "page title line with the primary action beside it",
+            "source": "what-it-does",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbered steps at text size, no ornament numbers",
+            "source": "how-to"
+          },
+          {
+            "type": "prose",
+            "variant": "three short reasons screenshots are the easy case",
+            "source": "why-screenshots"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions opening in place",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band whose one action says the tool's own verb and links to the editor",
+            "source": "faq",
+            "label": "Edit text in your screenshot now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/pricing/": {
       "root": {
         "type": "shell",

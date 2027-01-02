@@ -1,0 +1,103 @@
+{
+  "title": "Edit Text in Screenshot – Free Online Tool | Text Edit in Image",
+  "description": "Edit text in screenshot files right in your browser: the old words are covered with a background-matched patch and your new line is drawn in a matching font. Free, no watermark, no sign-up.",
+  "h1": "Edit text in screenshot — free, no sign-up",
+  "heroText": "The words in a screenshot are flat pixels, not a text layer you can click — but they can still be changed. Upload or paste the capture, select the line to replace, and the editor covers the old words with a patch matched to the panel behind them, then draws your new text in a font matched to the original. The free job runs entirely in your browser, so the file never leaves your device, and the download is a clean PNG with no watermark. When you are ready, open [the main editor](/) and fix your screenshot in about a minute.",
+  "ctas": [
+    {
+      "label": "Edit text in your screenshot now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What editing text in a screenshot does",
+      "body": "Editing text in a screenshot means replacing the words printed in the pixels with new words that look like they were always there. It is the fix for an old version number in an app capture, placeholder copy in a design mock-up, a name or a price that changed, or a line you need to rewrite before sharing the image. This tool does it in one pass: it reads the letter shapes to match the font, samples the background at the edge of your selection so the patch blends into the flat panel behind the words, and draws your replacement on the same baseline. You get the finished image back at the original size with no watermark, from [the hub page](/) where the editor lives — no sign-up and no install anywhere in the process."
+    },
+    {
+      "id": "how-to",
+      "title": "How to edit text in a screenshot, step by step",
+      "body": "Five steps, all in the browser; most screenshots are done in under two minutes. The order matters: a snug selection is what every later step depends on.",
+      "steps": [
+        {
+          "title": "Upload or paste the screenshot",
+          "body": "Drop a JPG, PNG or WebP into the editor, or press Ctrl+V to paste a capture straight from your clipboard. The file stays on your device: the free job never uploads it, so nothing leaves your browser while you work."
+        },
+        {
+          "title": "Select the words to change",
+          "body": "Drag a snug box around the line you want to replace. A tight selection gives the editor a clean read of the letter shapes and the panel colour behind them, so the patch it lays down is invisible. Select one line at a time rather than a whole paragraph block."
+        },
+        {
+          "title": "Type the new text",
+          "body": "Enter your replacement. The tool picks a font from the shapes in your selection, which matches the system and UI fonts most screenshots use almost exactly. Nudge the size against the box you drew, and if the first render sits a shade off, lift the exact colour with the picker instead of guessing a value."
+        },
+        {
+          "title": "Check the result at full size",
+          "body": "Zoom to 100% and look at three things: the new words sit on the same baseline as the lines above and below, they are aligned like the rest of the capture, and no rectangle edge shows under the patch. Pixel or heavily hinted fonts can come out slightly bolder — drop the font size one step and compare again."
+        },
+        {
+          "title": "Download the clean PNG",
+          "body": "Export at the original pixel size, watermark-free, with no account asked for. You can run the whole job again on another capture straight away; this is the whole free product, not a trial of it."
+        }
+      ]
+    },
+    {
+      "id": "why-screenshots",
+      "title": "Why screenshots are the easiest text to edit",
+      "body": "Compared with photos or printed scans, screenshots are the easiest kind of text to edit, for three reasons.",
+      "items": [
+        {
+          "title": "Flat backgrounds patch invisibly",
+          "body": "Screenshots are panels, buttons and solid fills, which is exactly what the free patch is best at. A replaced line on a UI surface comes out clean almost every time; text over a photo inside the capture is the exception."
+        },
+        {
+          "title": "The fonts are known faces",
+          "body": "Most captures use system UI or common app fonts, so matching from the letter shapes lands nearly exactly. Handwritten or heavily stylised lettering is the weakest case, and a manual size nudge usually closes the gap."
+        },
+        {
+          "title": "Everything lines up on a grid",
+          "body": "Interface text sits on consistent baselines and margins, which makes a replaced line easy to verify: it should line up with the rows around it exactly, and if it does not, the fix is a one-step nudge."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about editing text in screenshots",
+      "body": "Quick answers to what people check before they paste a capture in. The full editor and the plan detail live on [the main site](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this screenshot text editor really free?",
+      "answer": "Yes. The job runs in your own browser tab, so there is no watermark on the download, no sign-up and no daily limit. Paid plans exist only for the work a browser cannot do alone: cloud AI background rebuilding, HD export and batch processing."
+    },
+    {
+      "question": "Will the edited line look like part of the original capture?",
+      "answer": "On a normal UI screenshot, yes. The patch is filled from the colours around your selection and the font is matched from the letter shapes, so a replaced line on a flat panel is indistinguishable at 100% zoom. Check the baseline and alignment against the neighbouring rows before you export."
+    },
+    {
+      "question": "Is my screenshot uploaded to a server?",
+      "answer": "Not on the free path. The editing happens inside your browser and the file never leaves your device. Only a paid cloud job sends the image to the site's server, and only the image needed for that one fix."
+    },
+    {
+      "question": "What formats can I open and save?",
+      "answer": "You can open JPG, PNG and WebP files, including captures pasted straight from the clipboard. Every free export is a PNG at the screenshot's original pixel size, which keeps text edges crisp."
+    },
+    {
+      "question": "What if the text sits on a photo or a busy background?",
+      "answer": "The free patch fills with nearby colour, which can smear on grass, fabric, faces or detailed photos. That is the case the cloud AI background rebuild on the paid plans is for: it reconstructs the area behind the words instead of patching it."
+    },
+    {
+      "question": "What is the refund policy if I pay for a plan?",
+      "answer": "A subscription charge is refundable within 14 days of it if you have not used your cloud fix allowance that cycle, and a one-time pack is refundable while no fix from it has been used. The detail and how to ask are on the [refund policy page](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Edit Text in Screenshot",
+    "dateModified": "2027-01-01"
+  }
+}
