@@ -15,6 +15,8 @@ export type TextEditOp = {
   fontSize?: number;
   /** Visitor override as hex; sampled from the old words' ink when absent. */
   color?: string;
+  /** Visitor-chosen family as a FONT_CHOICES id; auto-matched when absent. */
+  fontFamily?: string;
 };
 
 export type RGB = { r: number; g: number; b: number };
@@ -45,6 +47,27 @@ const FONTS: Array<{ name: string; stack: string; weightPlausible: (density: num
   { name: "Courier New", stack: "'Courier New', Courier, monospace", weightPlausible: () => [400, 700] },
   { name: "Impact", stack: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif", weightPlausible: (d) => (d > 0.32 ? [400, 700] : [700, 400]) },
 ];
+
+/** Families the editor's font dropdown offers. Each stack names its own
+ * family first and falls back to siblings that render the same script, so
+ * every choice stays CSS-safe on macOS, Windows and Android alike. */
+export type FontChoice = { id: string; name: string; stack: string };
+
+export const FONT_CHOICES: FontChoice[] = [
+  { id: "arial", name: "Arial", stack: "Arial, 'Helvetica Neue', Helvetica, sans-serif" },
+  { id: "pingfang", name: "PingFang SC 苹方", stack: "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" },
+  { id: "yahei", name: "Microsoft YaHei 微软雅黑", stack: "'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif" },
+  { id: "simhei", name: "SimHei 黑体", stack: "SimHei, STHeiti, 'Microsoft YaHei', sans-serif" },
+  { id: "kaiti", name: "KaiTi 楷体", stack: "KaiTi, STKaiti, 'Kaiti SC', serif" },
+  { id: "simsun", name: "SimSun 宋体", stack: "SimSun, 'Songti SC', 'Noto Serif SC', serif" },
+  { id: "noto-sans-sc", name: "Noto Sans SC", stack: "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" },
+  { id: "georgia", name: "Georgia", stack: "Georgia, 'Times New Roman', Times, serif" },
+];
+
+export function fontChoiceById(id: string | undefined): FontChoice | null {
+  if (!id) return null;
+  return FONT_CHOICES.find((choice) => choice.id === id) ?? null;
+}
 
 function measureCtx(): Ctx2D {
   const canvas = document.createElement("canvas");
@@ -192,12 +215,17 @@ function drawPatch(ctx: Ctx2D, box: Box, patch: PatchPlan): void {
 export type FontMatch = { family: string; stack: string; weight: number; size: number; spacing: number };
 
 /** Fit the replacement into the box's footprint: family, weight, size, spacing. */
-export function matchFont(box: Box, text: string, density: number, sizeOverride?: number): FontMatch {
+export function matchFont(box: Box, text: string, density: number, sizeOverride?: number, preferred?: FontChoice): FontMatch {
   const mctx = measureCtx();
   const probe = text.length ? text : "Ag";
   let best: FontMatch | null = null;
   let bestScore = Number.POSITIVE_INFINITY;
-  for (const font of FONTS) {
+  // A visitor-chosen family narrows the sweep to that one stack; the loop
+  // below still fits its weight, size and spacing into the box's footprint.
+  const candidates: Array<{ name: string; stack: string; weightPlausible: (density: number) => Array<number> }> = preferred
+    ? [{ name: preferred.name, stack: preferred.stack, weightPlausible: () => [400, 700] }]
+    : FONTS;
+  for (const font of candidates) {
     for (const weight of font.weightPlausible(density)) {
       mctx.font = `${weight} 100px ${font.stack}`;
       const metrics = mctx.measureText(probe);
@@ -228,7 +256,13 @@ export function matchFont(box: Box, text: string, density: number, sizeOverride?
       }
     }
   }
-  return best ?? { family: "Arial", stack: "Arial, sans-serif", weight: 400, size: Math.max(10, Math.round(box.h * 0.72)), spacing: 0 };
+  return best ?? {
+    family: preferred?.name ?? "Arial",
+    stack: preferred?.stack ?? "Arial, sans-serif",
+    weight: 400,
+    size: Math.max(10, Math.round(box.h * 0.72)),
+    spacing: 0,
+  };
 }
 
 /** Apply every op to a fresh copy of the source; undo just re-renders. */
@@ -256,6 +290,7 @@ export function renderEdits(source: HTMLCanvasElement, ops: TextEditOp[]): EditO
         probe || op.text,
         density,
         op.fontSize,
+        fontChoiceById(op.fontFamily) ?? undefined,
       );
       ctx.save();
       ctx.font = `${font.weight} ${font.size}px ${font.stack}`;

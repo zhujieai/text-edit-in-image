@@ -17,8 +17,10 @@ import {
 import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
   ACCEPTED_TYPES,
+  FONT_CHOICES,
   MAX_INPUT_BYTES,
   detectTextBox,
+  fontChoiceById,
   parseSelection,
   renderEdits,
   type Box,
@@ -33,6 +35,8 @@ export type EditorLabels = {
   replacement: string;
   fontsize: string;
   textcolor: string;
+  /** Optional: the font dropdown's label; the editor falls back to its own. */
+  fontfamily?: string;
 };
 
 type Props = {
@@ -56,6 +60,12 @@ const EXAMPLE = {
 function formatBox(box: { x: number; y: number; w: number; h: number }): string {
   const r = (n: number) => Math.round(n);
   return `${r(box.x)}, ${r(box.y)}, ${r(box.w)} × ${r(box.h)}`;
+}
+
+/** True when two boxes share any area: finds the already-replaced text
+ * items sitting under the visitor's current selection. */
+function boxesOverlap(a: Box, b: Box): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 }
 
 function drawExampleImage(): HTMLCanvasElement {
@@ -165,6 +175,9 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
   const [replacement, setReplacement] = useState("");
   const [fontSize, setFontSize] = useState("");
   const [textColor, setTextColor] = useState("");
+  // The font dropdown's choice, stored as a FONT_CHOICES id on each text op;
+  // "" means the default: the engine auto-matches the original font.
+  const [fontChoice, setFontChoice] = useState("");
   const [pickMode, setPickMode] = useState(false);
   const [panMode, setPanMode] = useState(false);
   const [state, setState] = useState<RunState>("idle");
@@ -496,6 +509,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
       text: replacement.trim(),
       fontSize: size && Number.isFinite(size) && size >= 6 ? size : undefined,
       color,
+      fontFamily: fontChoice || undefined,
     };
     setState("working");
     setErrorText(null);
@@ -526,7 +540,7 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
         setErrorText(t.errDecode);
       }
     }, 30);
-  }, [clearResultUrl, fileName, fontSize, ops, replacement, repaint, selection, t, textColor]);
+  }, [clearResultUrl, fileName, fontChoice, fontSize, ops, replacement, repaint, selection, t, textColor]);
 
   const undoFix = useCallback(() => {
     const source = sourceRef.current;
@@ -565,12 +579,48 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
     setReplacement("");
     setFontSize("");
     setTextColor("");
+    setFontChoice("");
     setStatusText(null);
     setErrorText(null);
     setState("idle");
     repaint([]);
     resetView();
   }, [clearResultUrl, repaint, resetView]);
+
+  // Changing the font dropdown applies at once: text added afterwards takes
+  // the family on apply, and every already-replaced text item under the
+  // current selection re-renders in it immediately — the exported result and
+  // the notes follow, so the download always matches the stage.
+  const onFontChoiceChange = useCallback(
+    (id: string) => {
+      setFontChoice(id);
+      const current = parseSelection(selection);
+      const source = sourceRef.current;
+      if (!current || !ops.length || !source) return;
+      let touched = false;
+      const nextOps = ops.map((op) => {
+        if (boxesOverlap(op.box, current)) {
+          touched = true;
+          return { ...op, fontFamily: id || undefined };
+        }
+        return op;
+      });
+      if (!touched) return;
+      setOps(nextOps);
+      const outcome = renderEdits(source, nextOps);
+      setNotes(outcome.notes);
+      repaint(nextOps);
+      outcome.canvas.toBlob((blob) => {
+        if (!blob) return;
+        clearResultUrl();
+        const url = URL.createObjectURL(blob);
+        resultUrlRef.current = url;
+        const base = (fileName ?? "image").replace(/\.[^.]+$/, "") || "image";
+        setResult({ url, name: `${base}-edited.png`, bytes: blob.size });
+      }, "image/png");
+    },
+    [clearResultUrl, fileName, ops, repaint, selection],
+  );
 
   const zoomIn = useCallback(() => {
     const next = clampZoom(zoomRef.current * 1.25);
@@ -788,6 +838,35 @@ export default function ImageTextEditor({ t, labels, maxBytes }: Props) {
                 placeholder={t.replacementPlaceholder}
                 onChange={(event) => setReplacement(event.target.value)}
               />
+            </Field>
+
+            <Field label={labels.fontfamily ?? "字体"} htmlFor="ed-fontfamily">
+              <select
+                id="ed-fontfamily"
+                value={fontChoice}
+                onChange={(event) => onFontChoiceChange(event.target.value)}
+                style={{
+                  boxSizing: "border-box",
+                  inlineSize: "100%",
+                  minInlineSize: 0,
+                  maxInlineSize: "100%",
+                  minBlockSize: "var(--ss-control, 44px)",
+                  padding: "0.25rem 0.75rem",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--radius-control)",
+                  background: "var(--surface)",
+                  color: "inherit",
+                  font: "inherit",
+                  fontFamily: fontChoiceById(fontChoice)?.stack,
+                }}
+              >
+                <option value="">默认字体</option>
+                {FONT_CHOICES.map((choice) => (
+                  <option key={choice.id} value={choice.id} style={{ fontFamily: choice.stack }}>
+                    {choice.name}
+                  </option>
+                ))}
+              </select>
             </Field>
 
             <div className="grid grid-cols-2 gap-3">
