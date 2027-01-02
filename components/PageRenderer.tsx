@@ -1,6 +1,9 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
+import { Closing, Faq, Section } from "./Layout";
+import { SitePage } from "./site/SiteChrome";
+import { withLinks } from "./native/withLinks";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
@@ -231,7 +234,8 @@ function completeJsonLd(
 
 // The document wrapper is the only thing every generated site shares: head
 // metadata, the inlined stylesheet, the skip link and the runtime client.
-// Luban writes the visible page. There is no composition fallback.
+// Luban writes the visible page; an inherited_template route the authoring
+// pass has not registered yet renders the deterministic composition below.
 /**
  * The config a page component receives. A page holding a client component puts
  * every prop it passes into the visitor's HTML, so the whole config shipped on
@@ -246,6 +250,61 @@ function pageConfig(config: SiteConfig): SiteConfig {
     toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
     ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
   };
+}
+
+/**
+ * The deterministic composition for an inherited_template route the native
+ * authoring pass has not registered yet (the registry's own contract: an
+ * unregistered inherited route renders the deterministic composition instead
+ * of blocking the export). Everything on the page comes from the page's own
+ * content document — h1, lead, sections in order, FAQ, first CTA as the
+ * closing action — and the chrome is the same SitePage every native page
+ * component wraps itself in. Body strings carry the copy's markdown links.
+ */
+function InheritedTemplatePage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const faq = content.faq ?? [];
+  const cta = content.ctas?.[0];
+  return (
+    <SitePage config={config}>
+      <Section level={1} title={content.h1}>
+        {content.heroText ? <p>{withLinks(content.heroText)}</p> : null}
+      </Section>
+      {(content.sections ?? []).map((section) => (
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body ? <p>{withLinks(section.body)}</p> : null}
+          {section.id === "faq" && faq.length ? <Faq items={faq} /> : null}
+          {section.steps?.length ? (
+            <ol className="ss-steps-list">
+              {section.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{withLinks(step.body ?? "")}</p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+          {section.items?.length ? (
+            <ul className="ss-topics">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{withLinks(item.body ?? "")}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </Section>
+      ))}
+      {cta ? (
+        <Closing
+          id="closing"
+          title={cta.label}
+          line={cta.label}
+          action={<a className="ss-primary" href={cta.href}>{cta.label}</a>}
+        />
+      ) : null}
+    </SitePage>
+  );
 }
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
@@ -272,7 +331,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
-  if (route.coverageMode !== "redirect" && !NativeInterior) {
+  // A direct_screen route must have its native tool screen or the page is
+  // wrong, so that gap stays a loud build error. An inherited_template route
+  // with copy and a route contract but no registry entry yet renders the
+  // deterministic composition instead of aborting the export.
+  if (route.coverageMode === "direct_screen" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
   }
   // No platform "Sources" strip under the page. It listed every link in the
@@ -423,7 +486,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {NativeInterior
+          ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} />
+          : <InheritedTemplatePage route={route} content={content} config={pageConfig(renderConfig)} />}
       </body>
     </html>
   );
